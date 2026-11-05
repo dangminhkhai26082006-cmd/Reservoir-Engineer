@@ -1,0 +1,2672 @@
+
+
+
+ ########  #          ######   #           #
+ #         #         #      #   #         # 
+ #####     #         #      #    #   #   #  
+ #         #         #      #     # # # #   
+ #         #######    ######       #   #    
+
+Flow is a simulator for fully implicit three-phase black-oil flow, and is part of OPM.
+For more information visit: https://opm-project.org 
+
+Flow Version     =  2026.04 (b82f21d)
+Machine name     =  vm (Number of logical cores: 4, Memory size: 16086.02 MB) 
+Operating system =  Linux x86_64 (Kernel: 6.18.44-fc-v236, #1 SMP PREEMPT_DYNAMIC @0 )
+Build time       =  2026-05-19 at 06:57:37 hrs
+Simulation started on 05-11-2026 at 06:14:02 hrs
+Using 1 MPI processes with 2 OMP threads on each 
+Parameters used by Flow:
+# [known parameters which were specified at run-time]
+EclDeckFileName="/home/user/reservoir-engineer/opm/WATERFLOOD.DATA" # default: ""
+# [parameters which were specified at compile-time]
+AcceleratorMode="none"
+ActionParsingStrictness="normal"
+AllowDistributedWells="0"
+AllowSplittingInactiveWells="1"
+AlternativeWellRateInit="1"
+CheckGroupConstraintsInnerWellIterations="1"
+CheckSatfuncConsistency="1"
+ConserveInnerEnergyThermal="0"
+ContinueOnConvergenceError="0"
+ConvergenceMonitoring="0"
+ConvergenceMonitoringCutOff="6"
+ConvergenceMonitoringDecayFactor="0.75"
+CprReuseInterval="30"
+CprReuseSetup="4"
+CprWeightsThreadParallel="0"
+DbhpMaxRel="1"
+DebugEmitCellPartition="0"
+DebugVerbosityLevel="1"
+DpMaxRel="0.3"
+DsMax="0.2"
+DwellFractionMax="0.2"
+EclOutputDoublePrecision="0"
+EclOutputInterval="-1"
+EdgeConformal="0"
+EdgeWeightsMethod="transmissibility"
+EnableAdaptiveTimeStepping="1"
+EnableAsyncEclOutput="1"
+EnableAsyncVtkOutput="1"
+EnableDriftCompensation="0"
+EnableDriftCompensationTemp="1"
+EnableDryRun="auto"
+EnableEclOutput="1"
+EnableEsmry="1"
+EnableGravity="1"
+EnableGridAdaptation="0"
+EnableIntensiveQuantityCache="1"
+EnableLoggingFalloutWarning="0"
+EnableOpmRstFile="0"
+EnableStorageCache="1"
+EnableTerminalOutput="1"
+EnableThermodynamicHints="0"
+EnableTuning="0"
+EnableVtkOutput="0"
+EnableWellOperabilityCheck="1"
+EnableWellOperabilityCheckIter="0"
+EnableWriteAllSolutions="0"
+EndTime="1e+100"
+ExplicitRockCompaction="0"
+ForceDisableFluidInPlaceOutput="0"
+ForceDisableResvFluidInPlaceOutput="0"
+FullTimeStepInitially="0"
+GpuAwareMpi="0"
+GpuDeviceId="0"
+HybridNewtonConfigFile="hybridNewtonConfig.json"
+IgnoreKeywords=""
+IluFillinLevel="0"
+IluRedblack="0"
+IluRelaxation="0.9"
+IluReorderSpheres="0"
+InitialTimeStepInDays="1"
+InitialTimeStepSize="86400"
+InjMultDampMult="0.9"
+InjMultMinDampFactor="0.05"
+InjMultOscThreshold="0.1"
+InputSkipMode="100"
+LinearSolver="cprw"
+LinearSolverAccelerator="cpu"
+LinearSolverIgnoreConvergenceFailure="0"
+LinearSolverMaxIter="200"
+LinearSolverPrintJsonDefinition="1"
+LinearSolverReduction="0.01"
+LinearSolverRestart="40"
+LinearSolverVerbosity="0"
+LoadFile=""
+LoadStep="-1"
+LocalDomainsOrderingMeasure="maxpressure"
+LocalDomainsPartitionWellNeighborLevels="1"
+LocalDomainsPartitioningImbalance="1.03"
+LocalDomainsPartitioningMethod="zoltan"
+LocalSolveApproach="gauss-seidel"
+LocalToleranceScalingCnv="0.1"
+LocalToleranceScalingMb="1"
+LocalWellSolveControlSwitching="1"
+MatrixAddWellContributions="0"
+MaxInnerIterMsWells="100"
+MaxInnerIterWells="50"
+MaxLocalSolveIterations="20"
+MaxNewtonIterationsWithInnerWellIterations="99"
+MaxPressureChangeMsWells="1e+06"
+MaxResidualAllowed="1e+07"
+MaxSinglePrecisionDays="20"
+MaxTemperatureChange="5"
+MaxTimeStepDivisions="10"
+MaxTimeStepSize="inf"
+MaxWellStatusSwitchForWells="99"
+MaxWellStatusSwitchInInnerIterWells="99"
+MaxWelleqIter="30"
+MaximumNumberOfGroupSwitches="3"
+MaximumNumberOfWellSwitches="3"
+MaximumWaterSaturation="1"
+MiluVariant="ilu"
+MinStrictCnvIter="-1"
+MinStrictMbIter="-1"
+MinTimeStepBasedOnNewtonIterations="0"
+MinTimeStepBeforeShuttingProblematicWellsInDays="0.01"
+MinTimeStepSize="0"
+NetworkMaxOuterIterations="3"
+NetworkMaxPressureUpdateInBars="5"
+NetworkMaxStrictOuterIterations="10"
+NetworkMaxSubIterations="100"
+NetworkPressureUpdateDampingFactor="0.1"
+NewtonMaxError="1e+100"
+NewtonMaxIterations="20"
+NewtonMaxRelax="0.5"
+NewtonMinIterations="2"
+NewtonRelaxationType="dampen"
+NewtonTargetIterations="10"
+NewtonTolerance="0.01"
+NewtonVerbose="1"
+NewtonWriteConvergence="0"
+NlddLocalLinearSolver="ilu0"
+NlddLocalLinearSolverMaxIter="200"
+NlddLocalLinearSolverReduction="0.01"
+NlddNumInitialNewtonIter="1"
+NlddRelativeMobilityChangeTol="0.1"
+NonlinearSolver="newton"
+NumLocalDomains="0"
+NumPressurePointsEquil="2000"
+NumSatfuncConsistencySamplePoints="5"
+NupcolGroupRateTolerance="0.001"
+OpenclIluParallel="1"
+OpenclPlatformId="0"
+OutputDir=""
+OutputExtraConvergenceInfo="none"
+OutputInterval="1"
+OutputMode="all"
+OwnerCellsFirst="1"
+ParameterFile=""
+ParsingStrictness="normal"
+PreSolveNetwork="1"
+PredeterminedTimeStepsFile=""
+PressureMax="1e+99"
+PressureMin="-1e+99"
+PressureScale="1"
+PriVarOscilationThreshold="1e-05"
+PrintParameters="2"
+ProjectSaturations="0"
+RegularizationFactorWells="100"
+RelaxedLinearSolverReduction="0.01"
+RelaxedMaxPvFraction="0.03"
+RelaxedPressureTolMsw="10000"
+RelaxedWellFlowTol="0.001"
+RestartTime="-1e+35"
+RestartWritingInterval="16777215"
+SaveFile=""
+SaveStep=""
+ScaleLinearSystem="0"
+SchedRestart="0"
+ShutUnsolvableWells="1"
+Slave="0"
+SolveWelleqInitially="1"
+SolverContinueOnConvergenceFailure="0"
+SolverGrowthFactor="2"
+SolverMaxGrowth="3"
+SolverMaxRestarts="10"
+SolverMaxTimeStepInDays="365"
+SolverMinTimeStep="1e-12"
+SolverRestartFactor="0.33"
+SolverVerbosity="1"
+StrictInnerIterWells="40"
+StrictOuterIterWells="6"
+TemperatureMax="1e+09"
+TemperatureMin="0"
+ThreadsPerProcess="2"
+TimeStepAfterEventInDays="-1"
+TimeStepControl="pid+newtoniteration"
+TimeStepControlDecayDampingFactor="1"
+TimeStepControlDecayRate="0.75"
+TimeStepControlFileName="timesteps"
+TimeStepControlGrowthDampingFactor="3.2"
+TimeStepControlGrowthRate="1.25"
+TimeStepControlMaxReductionTimeStep="0.1"
+TimeStepControlParameters="0.125;0.25;0.125;0.75;0.25"
+TimeStepControlRejectCompletedStep="0"
+TimeStepControlSafetyFactor="0.8"
+TimeStepControlTargetIterations="30"
+TimeStepControlTargetNewtonIterations="8"
+TimeStepControlTolerance="0.1"
+TimeStepControlToleranceTestVersion="standard"
+TimeStepVerbosity="1"
+ToleranceCnv="0.01"
+ToleranceCnvEnergy="0.4182"
+ToleranceCnvEnergyRelaxed="41.82"
+ToleranceCnvRelaxed="1"
+ToleranceEnergyBalance="4.182e-06"
+ToleranceEnergyBalanceRelaxed="4.182e-05"
+ToleranceMaxDp="0"
+ToleranceMaxDrs="0"
+ToleranceMaxDrv="0"
+ToleranceMaxDs="0"
+ToleranceMb="1e-07"
+ToleranceMbRelaxed="1e-06"
+TolerancePressureMsWells="1000"
+ToleranceWellControl="1e-07"
+ToleranceWells="0.0001"
+TpsaIluFillinLevel="0"
+TpsaIluRelaxation="0.9"
+TpsaLinearSolver="ilu0"
+TpsaLinearSolverIgnoreConvergenceFailure="0"
+TpsaLinearSolverMaxIter="200"
+TpsaLinearSolverPrintJsonDefinition="0"
+TpsaLinearSolverReduction="0.001"
+TpsaLinearSolverRestart="40"
+TpsaLinearSolverVerbosity="0"
+TpsaNewtonMaxError="1e+100"
+TpsaNewtonMaxIterations="20"
+TpsaNewtonMinIterations="1"
+TpsaNewtonTargetIterations="10"
+TpsaNewtonTolerance="0.001"
+TpsaNewtonVerbosity="1"
+TpsaRelaxedLinearSolverReduction="0.001"
+TpsaUseGmres="0"
+UpdateEquationsScaling="0"
+UseAverageDensityMsWells="0"
+UseGmres="0"
+UseHybridNewton="0"
+UseImplicitIpr="1"
+UseMultisegmentWell="1"
+UseUpdateStabilization="1"
+VerifyGpuAwareMpi="0"
+VtkWriteAverageMolarMasses="0"
+VtkWriteDensities="1"
+VtkWriteDiffusionCoefficients="0"
+VtkWriteDofIndex="0"
+VtkWriteEffectiveDiffusionCoefficients="0"
+VtkWriteExtrusionFactor="0"
+VtkWriteFilterVelocities="0"
+VtkWriteFugacities="0"
+VtkWriteFugacityCoeffs="0"
+VtkWriteGasDissolutionFactor="0"
+VtkWriteGasFormationVolumeFactor="0"
+VtkWriteGasSaturationPressure="0"
+VtkWriteIntrinsicPermeabilities="0"
+VtkWriteMassFractions="0"
+VtkWriteMobilities="0"
+VtkWriteMolarities="0"
+VtkWriteMoleFractions="1"
+VtkWriteOilFormationVolumeFactor="0"
+VtkWriteOilSaturationPressure="0"
+VtkWriteOilVaporizationFactor="0"
+VtkWritePorosity="1"
+VtkWritePotentialGradients="0"
+VtkWritePressures="1"
+VtkWritePrimaryVars="0"
+VtkWritePrimaryVarsMeaning="0"
+VtkWriteProcessRank="0"
+VtkWriteRelativePermeabilities="1"
+VtkWriteSaturatedGasOilVaporizationFactor="0"
+VtkWriteSaturatedOilGasDissolutionFactor="0"
+VtkWriteSaturationRatios="0"
+VtkWriteSaturations="1"
+VtkWriteTemperature="1"
+VtkWriteTortuosities="0"
+VtkWriteTotalMassFractions="0"
+VtkWriteTotalMoleFractions="0"
+VtkWriteTracerConcentration="0"
+VtkWriteViscosities="0"
+VtkWriteWaterFormationVolumeFactor="0"
+WaterOnlyThreshold="1"
+WellGroupConstraintsMaxIterations="1"
+
+Reading deck file '/home/user/reservoir-engineer/opm/WATERFLOOD.DATA'
+    0 Reading RUNSPEC  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 6
+    1 Reading TITLE    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 7
+    2 Reading DIMENS   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 9
+    3 Reading OIL      in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 11
+    4 Reading WATER    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 12
+    5 Reading GAS      in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 13
+    6 Reading DISGAS   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 14
+    7 Reading FIELD    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 15
+    8 Reading START    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 16
+    9 Reading WELLDIMS in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 18
+   10 Reading TABDIMS  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 20
+   11 Reading EQLDIMS  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 22
+   12 Reading UNIFOUT  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 24
+   13 Reading UNIFIN   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 25
+   14 Reading GRID     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 27
+   15 Reading INIT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 28
+   16 Reading DX       in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 29
+   17 Reading DY       in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 31
+   18 Reading DZ       in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 33
+   19 Reading TOPS     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 35
+   20 Reading PORO     in /home/user/reservoir-engineer/opm/include/PORO.INC line 1
+   21 Reading PERMX    in /home/user/reservoir-engineer/opm/include/PERMX.INC line 1
+   22 Reading COPY     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 41
+   23 Reading MULTIPLY in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 45
+   24 Reading PROPS    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 49
+   25 Reading PVTO     in /home/user/reservoir-engineer/opm/include/PVT.INC line 1
+   26 Reading PVDG     in /home/user/reservoir-engineer/opm/include/PVT.INC line 45
+   27 Reading PVTW     in /home/user/reservoir-engineer/opm/include/PVT.INC line 69
+   28 Reading DENSITY  in /home/user/reservoir-engineer/opm/include/PVT.INC line 73
+   29 Reading ROCK     in /home/user/reservoir-engineer/opm/include/PVT.INC line 77
+   30 Reading SWOF     in /home/user/reservoir-engineer/opm/include/SCAL.INC line 1
+   31 Reading SGOF     in /home/user/reservoir-engineer/opm/include/SCAL.INC line 20
+   32 Reading STONE2   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 54
+   33 Reading SOLUTION in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 56
+   34 Reading EQUIL    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 57
+   35 Reading PBVD     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 60
+   36 Reading RPTRST   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 63
+   37 Reading SUMMARY  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 66
+   38 Reading FOPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 67
+   39 Reading FWPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 68
+   40 Reading FGPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 69
+   41 Reading FLPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 70
+   42 Reading FWIR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 71
+   43 Reading FOPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 72
+   44 Reading FWPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 73
+   45 Reading FGPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 74
+   46 Reading FWIT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 75
+   47 Reading FPR      in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 76
+   48 Reading FOIP     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 77
+   49 Reading FGIP     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 78
+   50 Reading FWIP     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 79
+   51 Reading FWCT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 80
+   52 Reading FGOR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 81
+   53 Reading FOE      in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 82
+   54 Reading FVPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 83
+   55 Reading FVIR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 84
+   56 Reading WOPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 85
+   57 Reading WWPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 87
+   58 Reading WGPR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 89
+   59 Reading WWIR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 91
+   60 Reading WOPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 93
+   61 Reading WWPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 95
+   62 Reading WGPT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 97
+   63 Reading WWCT     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 99
+   64 Reading WGOR     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 101
+   65 Reading WBHP     in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 103
+   66 Reading WSTAT    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 105
+   67 Reading SCHEDULE in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 108
+   68 Reading RPTRST   in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 109
+   69 Reading WELSPECS in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 111
+   70 Reading COMPDAT  in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 119
+   71 Reading WCONPROD in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 127
+   72 Reading WCONINJE in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 134
+   73 Reading WECON    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 139
+   74 Reading DATES    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 143
+   75 Reading WCONINJE in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 159
+   76 Reading DATES    in /home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 163
+
+Creating grid from keywords DX, DY, DZ and TOPS
+3 fluid phases are active
+
+Processing dynamic information from
+/home/user/reservoir-engineer/opm/WATERFLOOD.DATA line 108
+Initializing report step 0/240 at 2027-01-01 0 DAYS line 108
+Processing keyword RPTRST at line 109
+Processing keyword WELSPECS at line 111
+Processing keyword COMPDAT at line 119
+Processing keyword WCONPROD at line 127
+Processing keyword WCONINJE at line 134
+Processing keyword WECON at line 139
+Complete report step 1 (31 DAYS) at 2027-02-01 (0 DAYS)
+
+Initializing report step 2/240 at 2027-02-01 (0 DAYS) line 143
+Complete report step 2 (28 DAYS) at 2027-03-01 (31 DAYS)
+
+Initializing report step 3/240 at 2027-03-01 (31 DAYS) line 143
+Complete report step 3 (31 DAYS) at 2027-04-01 (59 DAYS)
+
+Initializing report step 4/240 at 2027-04-01 (59 DAYS) line 143
+Complete report step 4 (30 DAYS) at 2027-05-01 (90 DAYS)
+
+Initializing report step 5/240 at 2027-05-01 (90 DAYS) line 143
+Complete report step 5 (31 DAYS) at 2027-06-01 (120 DAYS)
+Report limit reached, see PRT-file for remaining Schedule initialization.
+
+Initializing report step 6/240 at 2027-06-01 (120 DAYS) line 143
+Complete report step 6 (30 DAYS) at 2027-07-01 (151 DAYS)
+
+Initializing report step 7/240 at 2027-07-01 (151 DAYS) line 143
+Complete report step 7 (31 DAYS) at 2027-08-01 (181 DAYS)
+
+Initializing report step 8/240 at 2027-08-01 (181 DAYS) line 143
+Complete report step 8 (31 DAYS) at 2027-09-01 (212 DAYS)
+
+Initializing report step 9/240 at 2027-09-01 (212 DAYS) line 143
+Complete report step 9 (30 DAYS) at 2027-10-01 (243 DAYS)
+
+Initializing report step 10/240 at 2027-10-01 (243 DAYS) line 143
+Complete report step 10 (31 DAYS) at 2027-11-01 (273 DAYS)
+
+Initializing report step 11/240 at 2027-11-01 (273 DAYS) line 143
+Complete report step 11 (30 DAYS) at 2027-12-01 (304 DAYS)
+
+Initializing report step 12/240 at 2027-12-01 (304 DAYS) line 143
+Complete report step 12 (31 DAYS) at 2028-01-01 (334 DAYS)
+
+Initializing report step 13/240 at 2028-01-01 (334 DAYS) line 143
+Processing keyword WCONINJE at line 159
+Complete report step 13 (31 DAYS) at 2028-02-01 (365 DAYS)
+
+Initializing report step 14/240 at 2028-02-01 (365 DAYS) line 163
+Complete report step 14 (29 DAYS) at 2028-03-01 (396 DAYS)
+
+Initializing report step 15/240 at 2028-03-01 (396 DAYS) line 163
+Complete report step 15 (31 DAYS) at 2028-04-01 (425 DAYS)
+
+Initializing report step 16/240 at 2028-04-01 (425 DAYS) line 163
+Complete report step 16 (30 DAYS) at 2028-05-01 (456 DAYS)
+
+Initializing report step 17/240 at 2028-05-01 (456 DAYS) line 163
+Complete report step 17 (31 DAYS) at 2028-06-01 (486 DAYS)
+
+Initializing report step 18/240 at 2028-06-01 (486 DAYS) line 163
+Complete report step 18 (30 DAYS) at 2028-07-01 (517 DAYS)
+
+Initializing report step 19/240 at 2028-07-01 (517 DAYS) line 163
+Complete report step 19 (31 DAYS) at 2028-08-01 (547 DAYS)
+
+Initializing report step 20/240 at 2028-08-01 (547 DAYS) line 163
+Complete report step 20 (31 DAYS) at 2028-09-01 (578 DAYS)
+
+Initializing report step 21/240 at 2028-09-01 (578 DAYS) line 163
+Complete report step 21 (30 DAYS) at 2028-10-01 (609 DAYS)
+
+Initializing report step 22/240 at 2028-10-01 (609 DAYS) line 163
+Complete report step 22 (31 DAYS) at 2028-11-01 (639 DAYS)
+
+Initializing report step 23/240 at 2028-11-01 (639 DAYS) line 163
+Complete report step 23 (30 DAYS) at 2028-12-01 (670 DAYS)
+
+Initializing report step 24/240 at 2028-12-01 (670 DAYS) line 163
+Complete report step 24 (31 DAYS) at 2029-01-01 (700 DAYS)
+
+Initializing report step 25/240 at 2029-01-01 (700 DAYS) line 163
+Complete report step 25 (31 DAYS) at 2029-02-01 (731 DAYS)
+
+Initializing report step 26/240 at 2029-02-01 (731 DAYS) line 163
+Complete report step 26 (28 DAYS) at 2029-03-01 (762 DAYS)
+
+Initializing report step 27/240 at 2029-03-01 (762 DAYS) line 163
+Complete report step 27 (31 DAYS) at 2029-04-01 (790 DAYS)
+
+Initializing report step 28/240 at 2029-04-01 (790 DAYS) line 163
+Complete report step 28 (30 DAYS) at 2029-05-01 (821 DAYS)
+
+Initializing report step 29/240 at 2029-05-01 (821 DAYS) line 163
+Complete report step 29 (31 DAYS) at 2029-06-01 (851 DAYS)
+
+Initializing report step 30/240 at 2029-06-01 (851 DAYS) line 163
+Complete report step 30 (30 DAYS) at 2029-07-01 (882 DAYS)
+
+Initializing report step 31/240 at 2029-07-01 (882 DAYS) line 163
+Complete report step 31 (31 DAYS) at 2029-08-01 (912 DAYS)
+
+Initializing report step 32/240 at 2029-08-01 (912 DAYS) line 163
+Complete report step 32 (31 DAYS) at 2029-09-01 (943 DAYS)
+
+Initializing report step 33/240 at 2029-09-01 (943 DAYS) line 163
+Complete report step 33 (30 DAYS) at 2029-10-01 (974 DAYS)
+
+Initializing report step 34/240 at 2029-10-01 (974 DAYS) line 163
+Complete report step 34 (31 DAYS) at 2029-11-01 (1004 DAYS)
+
+Initializing report step 35/240 at 2029-11-01 (1004 DAYS) line 163
+Complete report step 35 (30 DAYS) at 2029-12-01 (1035 DAYS)
+
+Initializing report step 36/240 at 2029-12-01 (1035 DAYS) line 163
+Complete report step 36 (31 DAYS) at 2030-01-01 (1065 DAYS)
+
+Initializing report step 37/240 at 2030-01-01 (1065 DAYS) line 163
+Complete report step 37 (31 DAYS) at 2030-02-01 (1096 DAYS)
+
+Initializing report step 38/240 at 2030-02-01 (1096 DAYS) line 163
+Complete report step 38 (28 DAYS) at 2030-03-01 (1127 DAYS)
+
+Initializing report step 39/240 at 2030-03-01 (1127 DAYS) line 163
+Complete report step 39 (31 DAYS) at 2030-04-01 (1155 DAYS)
+
+Initializing report step 40/240 at 2030-04-01 (1155 DAYS) line 163
+Complete report step 40 (30 DAYS) at 2030-05-01 (1186 DAYS)
+
+Initializing report step 41/240 at 2030-05-01 (1186 DAYS) line 163
+Complete report step 41 (31 DAYS) at 2030-06-01 (1216 DAYS)
+
+Initializing report step 42/240 at 2030-06-01 (1216 DAYS) line 163
+Complete report step 42 (30 DAYS) at 2030-07-01 (1247 DAYS)
+
+Initializing report step 43/240 at 2030-07-01 (1247 DAYS) line 163
+Complete report step 43 (31 DAYS) at 2030-08-01 (1277 DAYS)
+
+Initializing report step 44/240 at 2030-08-01 (1277 DAYS) line 163
+Complete report step 44 (31 DAYS) at 2030-09-01 (1308 DAYS)
+
+Initializing report step 45/240 at 2030-09-01 (1308 DAYS) line 163
+Complete report step 45 (30 DAYS) at 2030-10-01 (1339 DAYS)
+
+Initializing report step 46/240 at 2030-10-01 (1339 DAYS) line 163
+Complete report step 46 (31 DAYS) at 2030-11-01 (1369 DAYS)
+
+Initializing report step 47/240 at 2030-11-01 (1369 DAYS) line 163
+Complete report step 47 (30 DAYS) at 2030-12-01 (1400 DAYS)
+
+Initializing report step 48/240 at 2030-12-01 (1400 DAYS) line 163
+Complete report step 48 (31 DAYS) at 2031-01-01 (1430 DAYS)
+
+Initializing report step 49/240 at 2031-01-01 (1430 DAYS) line 163
+Complete report step 49 (31 DAYS) at 2031-02-01 (1461 DAYS)
+
+Initializing report step 50/240 at 2031-02-01 (1461 DAYS) line 163
+Complete report step 50 (28 DAYS) at 2031-03-01 (1492 DAYS)
+
+Initializing report step 51/240 at 2031-03-01 (1492 DAYS) line 163
+Complete report step 51 (31 DAYS) at 2031-04-01 (1520 DAYS)
+
+Initializing report step 52/240 at 2031-04-01 (1520 DAYS) line 163
+Complete report step 52 (30 DAYS) at 2031-05-01 (1551 DAYS)
+
+Initializing report step 53/240 at 2031-05-01 (1551 DAYS) line 163
+Complete report step 53 (31 DAYS) at 2031-06-01 (1581 DAYS)
+
+Initializing report step 54/240 at 2031-06-01 (1581 DAYS) line 163
+Complete report step 54 (30 DAYS) at 2031-07-01 (1612 DAYS)
+
+Initializing report step 55/240 at 2031-07-01 (1612 DAYS) line 163
+Complete report step 55 (31 DAYS) at 2031-08-01 (1642 DAYS)
+
+Initializing report step 56/240 at 2031-08-01 (1642 DAYS) line 163
+Complete report step 56 (31 DAYS) at 2031-09-01 (1673 DAYS)
+
+Initializing report step 57/240 at 2031-09-01 (1673 DAYS) line 163
+Complete report step 57 (30 DAYS) at 2031-10-01 (1704 DAYS)
+
+Initializing report step 58/240 at 2031-10-01 (1704 DAYS) line 163
+Complete report step 58 (31 DAYS) at 2031-11-01 (1734 DAYS)
+
+Initializing report step 59/240 at 2031-11-01 (1734 DAYS) line 163
+Complete report step 59 (30 DAYS) at 2031-12-01 (1765 DAYS)
+
+Initializing report step 60/240 at 2031-12-01 (1765 DAYS) line 163
+Complete report step 60 (31 DAYS) at 2032-01-01 (1795 DAYS)
+
+Initializing report step 61/240 at 2032-01-01 (1795 DAYS) line 163
+Complete report step 61 (31 DAYS) at 2032-02-01 (1826 DAYS)
+
+Initializing report step 62/240 at 2032-02-01 (1826 DAYS) line 163
+Complete report step 62 (29 DAYS) at 2032-03-01 (1857 DAYS)
+
+Initializing report step 63/240 at 2032-03-01 (1857 DAYS) line 163
+Complete report step 63 (31 DAYS) at 2032-04-01 (1886 DAYS)
+
+Initializing report step 64/240 at 2032-04-01 (1886 DAYS) line 163
+Complete report step 64 (30 DAYS) at 2032-05-01 (1917 DAYS)
+
+Initializing report step 65/240 at 2032-05-01 (1917 DAYS) line 163
+Complete report step 65 (31 DAYS) at 2032-06-01 (1947 DAYS)
+
+Initializing report step 66/240 at 2032-06-01 (1947 DAYS) line 163
+Complete report step 66 (30 DAYS) at 2032-07-01 (1978 DAYS)
+
+Initializing report step 67/240 at 2032-07-01 (1978 DAYS) line 163
+Complete report step 67 (31 DAYS) at 2032-08-01 (2008 DAYS)
+
+Initializing report step 68/240 at 2032-08-01 (2008 DAYS) line 163
+Complete report step 68 (31 DAYS) at 2032-09-01 (2039 DAYS)
+
+Initializing report step 69/240 at 2032-09-01 (2039 DAYS) line 163
+Complete report step 69 (30 DAYS) at 2032-10-01 (2070 DAYS)
+
+Initializing report step 70/240 at 2032-10-01 (2070 DAYS) line 163
+Complete report step 70 (31 DAYS) at 2032-11-01 (2100 DAYS)
+
+Initializing report step 71/240 at 2032-11-01 (2100 DAYS) line 163
+Complete report step 71 (30 DAYS) at 2032-12-01 (2131 DAYS)
+
+Initializing report step 72/240 at 2032-12-01 (2131 DAYS) line 163
+Complete report step 72 (31 DAYS) at 2033-01-01 (2161 DAYS)
+
+Initializing report step 73/240 at 2033-01-01 (2161 DAYS) line 163
+Complete report step 73 (31 DAYS) at 2033-02-01 (2192 DAYS)
+
+Initializing report step 74/240 at 2033-02-01 (2192 DAYS) line 163
+Complete report step 74 (28 DAYS) at 2033-03-01 (2223 DAYS)
+
+Initializing report step 75/240 at 2033-03-01 (2223 DAYS) line 163
+Complete report step 75 (31 DAYS) at 2033-04-01 (2251 DAYS)
+
+Initializing report step 76/240 at 2033-04-01 (2251 DAYS) line 163
+Complete report step 76 (30 DAYS) at 2033-05-01 (2282 DAYS)
+
+Initializing report step 77/240 at 2033-05-01 (2282 DAYS) line 163
+Complete report step 77 (31 DAYS) at 2033-06-01 (2312 DAYS)
+
+Initializing report step 78/240 at 2033-06-01 (2312 DAYS) line 163
+Complete report step 78 (30 DAYS) at 2033-07-01 (2343 DAYS)
+
+Initializing report step 79/240 at 2033-07-01 (2343 DAYS) line 163
+Complete report step 79 (31 DAYS) at 2033-08-01 (2373 DAYS)
+
+Initializing report step 80/240 at 2033-08-01 (2373 DAYS) line 163
+Complete report step 80 (31 DAYS) at 2033-09-01 (2404 DAYS)
+
+Initializing report step 81/240 at 2033-09-01 (2404 DAYS) line 163
+Complete report step 81 (30 DAYS) at 2033-10-01 (2435 DAYS)
+
+Initializing report step 82/240 at 2033-10-01 (2435 DAYS) line 163
+Complete report step 82 (31 DAYS) at 2033-11-01 (2465 DAYS)
+
+Initializing report step 83/240 at 2033-11-01 (2465 DAYS) line 163
+Complete report step 83 (30 DAYS) at 2033-12-01 (2496 DAYS)
+
+Initializing report step 84/240 at 2033-12-01 (2496 DAYS) line 163
+Complete report step 84 (31 DAYS) at 2034-01-01 (2526 DAYS)
+
+Initializing report step 85/240 at 2034-01-01 (2526 DAYS) line 163
+Complete report step 85 (31 DAYS) at 2034-02-01 (2557 DAYS)
+
+Initializing report step 86/240 at 2034-02-01 (2557 DAYS) line 163
+Complete report step 86 (28 DAYS) at 2034-03-01 (2588 DAYS)
+
+Initializing report step 87/240 at 2034-03-01 (2588 DAYS) line 163
+Complete report step 87 (31 DAYS) at 2034-04-01 (2616 DAYS)
+
+Initializing report step 88/240 at 2034-04-01 (2616 DAYS) line 163
+Complete report step 88 (30 DAYS) at 2034-05-01 (2647 DAYS)
+
+Initializing report step 89/240 at 2034-05-01 (2647 DAYS) line 163
+Complete report step 89 (31 DAYS) at 2034-06-01 (2677 DAYS)
+
+Initializing report step 90/240 at 2034-06-01 (2677 DAYS) line 163
+Complete report step 90 (30 DAYS) at 2034-07-01 (2708 DAYS)
+
+Initializing report step 91/240 at 2034-07-01 (2708 DAYS) line 163
+Complete report step 91 (31 DAYS) at 2034-08-01 (2738 DAYS)
+
+Initializing report step 92/240 at 2034-08-01 (2738 DAYS) line 163
+Complete report step 92 (31 DAYS) at 2034-09-01 (2769 DAYS)
+
+Initializing report step 93/240 at 2034-09-01 (2769 DAYS) line 163
+Complete report step 93 (30 DAYS) at 2034-10-01 (2800 DAYS)
+
+Initializing report step 94/240 at 2034-10-01 (2800 DAYS) line 163
+Complete report step 94 (31 DAYS) at 2034-11-01 (2830 DAYS)
+
+Initializing report step 95/240 at 2034-11-01 (2830 DAYS) line 163
+Complete report step 95 (30 DAYS) at 2034-12-01 (2861 DAYS)
+
+Initializing report step 96/240 at 2034-12-01 (2861 DAYS) line 163
+Complete report step 96 (31 DAYS) at 2035-01-01 (2891 DAYS)
+
+Initializing report step 97/240 at 2035-01-01 (2891 DAYS) line 163
+Complete report step 97 (31 DAYS) at 2035-02-01 (2922 DAYS)
+
+Initializing report step 98/240 at 2035-02-01 (2922 DAYS) line 163
+Complete report step 98 (28 DAYS) at 2035-03-01 (2953 DAYS)
+
+Initializing report step 99/240 at 2035-03-01 (2953 DAYS) line 163
+Complete report step 99 (31 DAYS) at 2035-04-01 (2981 DAYS)
+
+Initializing report step 100/240 at 2035-04-01 (2981 DAYS) line 163
+Complete report step 100 (30 DAYS) at 2035-05-01 (3012 DAYS)
+
+Initializing report step 101/240 at 2035-05-01 (3012 DAYS) line 163
+Complete report step 101 (31 DAYS) at 2035-06-01 (3042 DAYS)
+
+Initializing report step 102/240 at 2035-06-01 (3042 DAYS) line 163
+Complete report step 102 (30 DAYS) at 2035-07-01 (3073 DAYS)
+
+Initializing report step 103/240 at 2035-07-01 (3073 DAYS) line 163
+Complete report step 103 (31 DAYS) at 2035-08-01 (3103 DAYS)
+
+Initializing report step 104/240 at 2035-08-01 (3103 DAYS) line 163
+Complete report step 104 (31 DAYS) at 2035-09-01 (3134 DAYS)
+
+Initializing report step 105/240 at 2035-09-01 (3134 DAYS) line 163
+Complete report step 105 (30 DAYS) at 2035-10-01 (3165 DAYS)
+
+Initializing report step 106/240 at 2035-10-01 (3165 DAYS) line 163
+Complete report step 106 (31 DAYS) at 2035-11-01 (3195 DAYS)
+
+Initializing report step 107/240 at 2035-11-01 (3195 DAYS) line 163
+Complete report step 107 (30 DAYS) at 2035-12-01 (3226 DAYS)
+
+Initializing report step 108/240 at 2035-12-01 (3226 DAYS) line 163
+Complete report step 108 (31 DAYS) at 2036-01-01 (3256 DAYS)
+
+Initializing report step 109/240 at 2036-01-01 (3256 DAYS) line 163
+Complete report step 109 (31 DAYS) at 2036-02-01 (3287 DAYS)
+
+Initializing report step 110/240 at 2036-02-01 (3287 DAYS) line 163
+Complete report step 110 (29 DAYS) at 2036-03-01 (3318 DAYS)
+
+Initializing report step 111/240 at 2036-03-01 (3318 DAYS) line 163
+Complete report step 111 (31 DAYS) at 2036-04-01 (3347 DAYS)
+
+Initializing report step 112/240 at 2036-04-01 (3347 DAYS) line 163
+Complete report step 112 (30 DAYS) at 2036-05-01 (3378 DAYS)
+
+Initializing report step 113/240 at 2036-05-01 (3378 DAYS) line 163
+Complete report step 113 (31 DAYS) at 2036-06-01 (3408 DAYS)
+
+Initializing report step 114/240 at 2036-06-01 (3408 DAYS) line 163
+Complete report step 114 (30 DAYS) at 2036-07-01 (3439 DAYS)
+
+Initializing report step 115/240 at 2036-07-01 (3439 DAYS) line 163
+Complete report step 115 (31 DAYS) at 2036-08-01 (3469 DAYS)
+
+Initializing report step 116/240 at 2036-08-01 (3469 DAYS) line 163
+Complete report step 116 (31 DAYS) at 2036-09-01 (3500 DAYS)
+
+Initializing report step 117/240 at 2036-09-01 (3500 DAYS) line 163
+Complete report step 117 (30 DAYS) at 2036-10-01 (3531 DAYS)
+
+Initializing report step 118/240 at 2036-10-01 (3531 DAYS) line 163
+Complete report step 118 (31 DAYS) at 2036-11-01 (3561 DAYS)
+
+Initializing report step 119/240 at 2036-11-01 (3561 DAYS) line 163
+Complete report step 119 (30 DAYS) at 2036-12-01 (3592 DAYS)
+
+Initializing report step 120/240 at 2036-12-01 (3592 DAYS) line 163
+Complete report step 120 (31 DAYS) at 2037-01-01 (3622 DAYS)
+
+Initializing report step 121/240 at 2037-01-01 (3622 DAYS) line 163
+Complete report step 121 (31 DAYS) at 2037-02-01 (3653 DAYS)
+
+Initializing report step 122/240 at 2037-02-01 (3653 DAYS) line 163
+Complete report step 122 (28 DAYS) at 2037-03-01 (3684 DAYS)
+
+Initializing report step 123/240 at 2037-03-01 (3684 DAYS) line 163
+Complete report step 123 (31 DAYS) at 2037-04-01 (3712 DAYS)
+
+Initializing report step 124/240 at 2037-04-01 (3712 DAYS) line 163
+Complete report step 124 (30 DAYS) at 2037-05-01 (3743 DAYS)
+
+Initializing report step 125/240 at 2037-05-01 (3743 DAYS) line 163
+Complete report step 125 (31 DAYS) at 2037-06-01 (3773 DAYS)
+
+Initializing report step 126/240 at 2037-06-01 (3773 DAYS) line 163
+Complete report step 126 (30 DAYS) at 2037-07-01 (3804 DAYS)
+
+Initializing report step 127/240 at 2037-07-01 (3804 DAYS) line 163
+Complete report step 127 (31 DAYS) at 2037-08-01 (3834 DAYS)
+
+Initializing report step 128/240 at 2037-08-01 (3834 DAYS) line 163
+Complete report step 128 (31 DAYS) at 2037-09-01 (3865 DAYS)
+
+Initializing report step 129/240 at 2037-09-01 (3865 DAYS) line 163
+Complete report step 129 (30 DAYS) at 2037-10-01 (3896 DAYS)
+
+Initializing report step 130/240 at 2037-10-01 (3896 DAYS) line 163
+Complete report step 130 (31 DAYS) at 2037-11-01 (3926 DAYS)
+
+Initializing report step 131/240 at 2037-11-01 (3926 DAYS) line 163
+Complete report step 131 (30 DAYS) at 2037-12-01 (3957 DAYS)
+
+Initializing report step 132/240 at 2037-12-01 (3957 DAYS) line 163
+Complete report step 132 (31 DAYS) at 2038-01-01 (3987 DAYS)
+
+Initializing report step 133/240 at 2038-01-01 (3987 DAYS) line 163
+Complete report step 133 (31 DAYS) at 2038-02-01 (4018 DAYS)
+
+Initializing report step 134/240 at 2038-02-01 (4018 DAYS) line 163
+Complete report step 134 (28 DAYS) at 2038-03-01 (4049 DAYS)
+
+Initializing report step 135/240 at 2038-03-01 (4049 DAYS) line 163
+Complete report step 135 (31 DAYS) at 2038-04-01 (4077 DAYS)
+
+Initializing report step 136/240 at 2038-04-01 (4077 DAYS) line 163
+Complete report step 136 (30 DAYS) at 2038-05-01 (4108 DAYS)
+
+Initializing report step 137/240 at 2038-05-01 (4108 DAYS) line 163
+Complete report step 137 (31 DAYS) at 2038-06-01 (4138 DAYS)
+
+Initializing report step 138/240 at 2038-06-01 (4138 DAYS) line 163
+Complete report step 138 (30 DAYS) at 2038-07-01 (4169 DAYS)
+
+Initializing report step 139/240 at 2038-07-01 (4169 DAYS) line 163
+Complete report step 139 (31 DAYS) at 2038-08-01 (4199 DAYS)
+
+Initializing report step 140/240 at 2038-08-01 (4199 DAYS) line 163
+Complete report step 140 (31 DAYS) at 2038-09-01 (4230 DAYS)
+
+Initializing report step 141/240 at 2038-09-01 (4230 DAYS) line 163
+Complete report step 141 (30 DAYS) at 2038-10-01 (4261 DAYS)
+
+Initializing report step 142/240 at 2038-10-01 (4261 DAYS) line 163
+Complete report step 142 (31 DAYS) at 2038-11-01 (4291 DAYS)
+
+Initializing report step 143/240 at 2038-11-01 (4291 DAYS) line 163
+Complete report step 143 (30 DAYS) at 2038-12-01 (4322 DAYS)
+
+Initializing report step 144/240 at 2038-12-01 (4322 DAYS) line 163
+Complete report step 144 (31 DAYS) at 2039-01-01 (4352 DAYS)
+
+Initializing report step 145/240 at 2039-01-01 (4352 DAYS) line 163
+Complete report step 145 (31 DAYS) at 2039-02-01 (4383 DAYS)
+
+Initializing report step 146/240 at 2039-02-01 (4383 DAYS) line 163
+Complete report step 146 (28 DAYS) at 2039-03-01 (4414 DAYS)
+
+Initializing report step 147/240 at 2039-03-01 (4414 DAYS) line 163
+Complete report step 147 (31 DAYS) at 2039-04-01 (4442 DAYS)
+
+Initializing report step 148/240 at 2039-04-01 (4442 DAYS) line 163
+Complete report step 148 (30 DAYS) at 2039-05-01 (4473 DAYS)
+
+Initializing report step 149/240 at 2039-05-01 (4473 DAYS) line 163
+Complete report step 149 (31 DAYS) at 2039-06-01 (4503 DAYS)
+
+Initializing report step 150/240 at 2039-06-01 (4503 DAYS) line 163
+Complete report step 150 (30 DAYS) at 2039-07-01 (4534 DAYS)
+
+Initializing report step 151/240 at 2039-07-01 (4534 DAYS) line 163
+Complete report step 151 (31 DAYS) at 2039-08-01 (4564 DAYS)
+
+Initializing report step 152/240 at 2039-08-01 (4564 DAYS) line 163
+Complete report step 152 (31 DAYS) at 2039-09-01 (4595 DAYS)
+
+Initializing report step 153/240 at 2039-09-01 (4595 DAYS) line 163
+Complete report step 153 (30 DAYS) at 2039-10-01 (4626 DAYS)
+
+Initializing report step 154/240 at 2039-10-01 (4626 DAYS) line 163
+Complete report step 154 (31 DAYS) at 2039-11-01 (4656 DAYS)
+
+Initializing report step 155/240 at 2039-11-01 (4656 DAYS) line 163
+Complete report step 155 (30 DAYS) at 2039-12-01 (4687 DAYS)
+
+Initializing report step 156/240 at 2039-12-01 (4687 DAYS) line 163
+Complete report step 156 (31 DAYS) at 2040-01-01 (4717 DAYS)
+
+Initializing report step 157/240 at 2040-01-01 (4717 DAYS) line 163
+Complete report step 157 (31 DAYS) at 2040-02-01 (4748 DAYS)
+
+Initializing report step 158/240 at 2040-02-01 (4748 DAYS) line 163
+Complete report step 158 (29 DAYS) at 2040-03-01 (4779 DAYS)
+
+Initializing report step 159/240 at 2040-03-01 (4779 DAYS) line 163
+Complete report step 159 (31 DAYS) at 2040-04-01 (4808 DAYS)
+
+Initializing report step 160/240 at 2040-04-01 (4808 DAYS) line 163
+Complete report step 160 (30 DAYS) at 2040-05-01 (4839 DAYS)
+
+Initializing report step 161/240 at 2040-05-01 (4839 DAYS) line 163
+Complete report step 161 (31 DAYS) at 2040-06-01 (4869 DAYS)
+
+Initializing report step 162/240 at 2040-06-01 (4869 DAYS) line 163
+Complete report step 162 (30 DAYS) at 2040-07-01 (4900 DAYS)
+
+Initializing report step 163/240 at 2040-07-01 (4900 DAYS) line 163
+Complete report step 163 (31 DAYS) at 2040-08-01 (4930 DAYS)
+
+Initializing report step 164/240 at 2040-08-01 (4930 DAYS) line 163
+Complete report step 164 (31 DAYS) at 2040-09-01 (4961 DAYS)
+
+Initializing report step 165/240 at 2040-09-01 (4961 DAYS) line 163
+Complete report step 165 (30 DAYS) at 2040-10-01 (4992 DAYS)
+
+Initializing report step 166/240 at 2040-10-01 (4992 DAYS) line 163
+Complete report step 166 (31 DAYS) at 2040-11-01 (5022 DAYS)
+
+Initializing report step 167/240 at 2040-11-01 (5022 DAYS) line 163
+Complete report step 167 (30 DAYS) at 2040-12-01 (5053 DAYS)
+
+Initializing report step 168/240 at 2040-12-01 (5053 DAYS) line 163
+Complete report step 168 (31 DAYS) at 2041-01-01 (5083 DAYS)
+
+Initializing report step 169/240 at 2041-01-01 (5083 DAYS) line 163
+Complete report step 169 (31 DAYS) at 2041-02-01 (5114 DAYS)
+
+Initializing report step 170/240 at 2041-02-01 (5114 DAYS) line 163
+Complete report step 170 (28 DAYS) at 2041-03-01 (5145 DAYS)
+
+Initializing report step 171/240 at 2041-03-01 (5145 DAYS) line 163
+Complete report step 171 (31 DAYS) at 2041-04-01 (5173 DAYS)
+
+Initializing report step 172/240 at 2041-04-01 (5173 DAYS) line 163
+Complete report step 172 (30 DAYS) at 2041-05-01 (5204 DAYS)
+
+Initializing report step 173/240 at 2041-05-01 (5204 DAYS) line 163
+Complete report step 173 (31 DAYS) at 2041-06-01 (5234 DAYS)
+
+Initializing report step 174/240 at 2041-06-01 (5234 DAYS) line 163
+Complete report step 174 (30 DAYS) at 2041-07-01 (5265 DAYS)
+
+Initializing report step 175/240 at 2041-07-01 (5265 DAYS) line 163
+Complete report step 175 (31 DAYS) at 2041-08-01 (5295 DAYS)
+
+Initializing report step 176/240 at 2041-08-01 (5295 DAYS) line 163
+Complete report step 176 (31 DAYS) at 2041-09-01 (5326 DAYS)
+
+Initializing report step 177/240 at 2041-09-01 (5326 DAYS) line 163
+Complete report step 177 (30 DAYS) at 2041-10-01 (5357 DAYS)
+
+Initializing report step 178/240 at 2041-10-01 (5357 DAYS) line 163
+Complete report step 178 (31 DAYS) at 2041-11-01 (5387 DAYS)
+
+Initializing report step 179/240 at 2041-11-01 (5387 DAYS) line 163
+Complete report step 179 (30 DAYS) at 2041-12-01 (5418 DAYS)
+
+Initializing report step 180/240 at 2041-12-01 (5418 DAYS) line 163
+Complete report step 180 (31 DAYS) at 2042-01-01 (5448 DAYS)
+
+Initializing report step 181/240 at 2042-01-01 (5448 DAYS) line 163
+Complete report step 181 (31 DAYS) at 2042-02-01 (5479 DAYS)
+
+Initializing report step 182/240 at 2042-02-01 (5479 DAYS) line 163
+Complete report step 182 (28 DAYS) at 2042-03-01 (5510 DAYS)
+
+Initializing report step 183/240 at 2042-03-01 (5510 DAYS) line 163
+Complete report step 183 (31 DAYS) at 2042-04-01 (5538 DAYS)
+
+Initializing report step 184/240 at 2042-04-01 (5538 DAYS) line 163
+Complete report step 184 (30 DAYS) at 2042-05-01 (5569 DAYS)
+
+Initializing report step 185/240 at 2042-05-01 (5569 DAYS) line 163
+Complete report step 185 (31 DAYS) at 2042-06-01 (5599 DAYS)
+
+Initializing report step 186/240 at 2042-06-01 (5599 DAYS) line 163
+Complete report step 186 (30 DAYS) at 2042-07-01 (5630 DAYS)
+
+Initializing report step 187/240 at 2042-07-01 (5630 DAYS) line 163
+Complete report step 187 (31 DAYS) at 2042-08-01 (5660 DAYS)
+
+Initializing report step 188/240 at 2042-08-01 (5660 DAYS) line 163
+Complete report step 188 (31 DAYS) at 2042-09-01 (5691 DAYS)
+
+Initializing report step 189/240 at 2042-09-01 (5691 DAYS) line 163
+Complete report step 189 (30 DAYS) at 2042-10-01 (5722 DAYS)
+
+Initializing report step 190/240 at 2042-10-01 (5722 DAYS) line 163
+Complete report step 190 (31 DAYS) at 2042-11-01 (5752 DAYS)
+
+Initializing report step 191/240 at 2042-11-01 (5752 DAYS) line 163
+Complete report step 191 (30 DAYS) at 2042-12-01 (5783 DAYS)
+
+Initializing report step 192/240 at 2042-12-01 (5783 DAYS) line 163
+Complete report step 192 (31 DAYS) at 2043-01-01 (5813 DAYS)
+
+Initializing report step 193/240 at 2043-01-01 (5813 DAYS) line 163
+Complete report step 193 (31 DAYS) at 2043-02-01 (5844 DAYS)
+
+Initializing report step 194/240 at 2043-02-01 (5844 DAYS) line 163
+Complete report step 194 (28 DAYS) at 2043-03-01 (5875 DAYS)
+
+Initializing report step 195/240 at 2043-03-01 (5875 DAYS) line 163
+Complete report step 195 (31 DAYS) at 2043-04-01 (5903 DAYS)
+
+Initializing report step 196/240 at 2043-04-01 (5903 DAYS) line 163
+Complete report step 196 (30 DAYS) at 2043-05-01 (5934 DAYS)
+
+Initializing report step 197/240 at 2043-05-01 (5934 DAYS) line 163
+Complete report step 197 (31 DAYS) at 2043-06-01 (5964 DAYS)
+
+Initializing report step 198/240 at 2043-06-01 (5964 DAYS) line 163
+Complete report step 198 (30 DAYS) at 2043-07-01 (5995 DAYS)
+
+Initializing report step 199/240 at 2043-07-01 (5995 DAYS) line 163
+Complete report step 199 (31 DAYS) at 2043-08-01 (6025 DAYS)
+
+Initializing report step 200/240 at 2043-08-01 (6025 DAYS) line 163
+Complete report step 200 (31 DAYS) at 2043-09-01 (6056 DAYS)
+
+Initializing report step 201/240 at 2043-09-01 (6056 DAYS) line 163
+Complete report step 201 (30 DAYS) at 2043-10-01 (6087 DAYS)
+
+Initializing report step 202/240 at 2043-10-01 (6087 DAYS) line 163
+Complete report step 202 (31 DAYS) at 2043-11-01 (6117 DAYS)
+
+Initializing report step 203/240 at 2043-11-01 (6117 DAYS) line 163
+Complete report step 203 (30 DAYS) at 2043-12-01 (6148 DAYS)
+
+Initializing report step 204/240 at 2043-12-01 (6148 DAYS) line 163
+Complete report step 204 (31 DAYS) at 2044-01-01 (6178 DAYS)
+
+Initializing report step 205/240 at 2044-01-01 (6178 DAYS) line 163
+Complete report step 205 (31 DAYS) at 2044-02-01 (6209 DAYS)
+
+Initializing report step 206/240 at 2044-02-01 (6209 DAYS) line 163
+Complete report step 206 (29 DAYS) at 2044-03-01 (6240 DAYS)
+
+Initializing report step 207/240 at 2044-03-01 (6240 DAYS) line 163
+Complete report step 207 (31 DAYS) at 2044-04-01 (6269 DAYS)
+
+Initializing report step 208/240 at 2044-04-01 (6269 DAYS) line 163
+Complete report step 208 (30 DAYS) at 2044-05-01 (6300 DAYS)
+
+Initializing report step 209/240 at 2044-05-01 (6300 DAYS) line 163
+Complete report step 209 (31 DAYS) at 2044-06-01 (6330 DAYS)
+
+Initializing report step 210/240 at 2044-06-01 (6330 DAYS) line 163
+Complete report step 210 (30 DAYS) at 2044-07-01 (6361 DAYS)
+
+Initializing report step 211/240 at 2044-07-01 (6361 DAYS) line 163
+Complete report step 211 (31 DAYS) at 2044-08-01 (6391 DAYS)
+
+Initializing report step 212/240 at 2044-08-01 (6391 DAYS) line 163
+Complete report step 212 (31 DAYS) at 2044-09-01 (6422 DAYS)
+
+Initializing report step 213/240 at 2044-09-01 (6422 DAYS) line 163
+Complete report step 213 (30 DAYS) at 2044-10-01 (6453 DAYS)
+
+Initializing report step 214/240 at 2044-10-01 (6453 DAYS) line 163
+Complete report step 214 (31 DAYS) at 2044-11-01 (6483 DAYS)
+
+Initializing report step 215/240 at 2044-11-01 (6483 DAYS) line 163
+Complete report step 215 (30 DAYS) at 2044-12-01 (6514 DAYS)
+
+Initializing report step 216/240 at 2044-12-01 (6514 DAYS) line 163
+Complete report step 216 (31 DAYS) at 2045-01-01 (6544 DAYS)
+
+Initializing report step 217/240 at 2045-01-01 (6544 DAYS) line 163
+Complete report step 217 (31 DAYS) at 2045-02-01 (6575 DAYS)
+
+Initializing report step 218/240 at 2045-02-01 (6575 DAYS) line 163
+Complete report step 218 (28 DAYS) at 2045-03-01 (6606 DAYS)
+
+Initializing report step 219/240 at 2045-03-01 (6606 DAYS) line 163
+Complete report step 219 (31 DAYS) at 2045-04-01 (6634 DAYS)
+
+Initializing report step 220/240 at 2045-04-01 (6634 DAYS) line 163
+Complete report step 220 (30 DAYS) at 2045-05-01 (6665 DAYS)
+
+Initializing report step 221/240 at 2045-05-01 (6665 DAYS) line 163
+Complete report step 221 (31 DAYS) at 2045-06-01 (6695 DAYS)
+
+Initializing report step 222/240 at 2045-06-01 (6695 DAYS) line 163
+Complete report step 222 (30 DAYS) at 2045-07-01 (6726 DAYS)
+
+Initializing report step 223/240 at 2045-07-01 (6726 DAYS) line 163
+Complete report step 223 (31 DAYS) at 2045-08-01 (6756 DAYS)
+
+Initializing report step 224/240 at 2045-08-01 (6756 DAYS) line 163
+Complete report step 224 (31 DAYS) at 2045-09-01 (6787 DAYS)
+
+Initializing report step 225/240 at 2045-09-01 (6787 DAYS) line 163
+Complete report step 225 (30 DAYS) at 2045-10-01 (6818 DAYS)
+
+Initializing report step 226/240 at 2045-10-01 (6818 DAYS) line 163
+Complete report step 226 (31 DAYS) at 2045-11-01 (6848 DAYS)
+
+Initializing report step 227/240 at 2045-11-01 (6848 DAYS) line 163
+Complete report step 227 (30 DAYS) at 2045-12-01 (6879 DAYS)
+
+Initializing report step 228/240 at 2045-12-01 (6879 DAYS) line 163
+Complete report step 228 (31 DAYS) at 2046-01-01 (6909 DAYS)
+
+Initializing report step 229/240 at 2046-01-01 (6909 DAYS) line 163
+Complete report step 229 (31 DAYS) at 2046-02-01 (6940 DAYS)
+
+Initializing report step 230/240 at 2046-02-01 (6940 DAYS) line 163
+Complete report step 230 (28 DAYS) at 2046-03-01 (6971 DAYS)
+
+Initializing report step 231/240 at 2046-03-01 (6971 DAYS) line 163
+Complete report step 231 (31 DAYS) at 2046-04-01 (6999 DAYS)
+
+Initializing report step 232/240 at 2046-04-01 (6999 DAYS) line 163
+Complete report step 232 (30 DAYS) at 2046-05-01 (7030 DAYS)
+
+Initializing report step 233/240 at 2046-05-01 (7030 DAYS) line 163
+Complete report step 233 (31 DAYS) at 2046-06-01 (7060 DAYS)
+
+Initializing report step 234/240 at 2046-06-01 (7060 DAYS) line 163
+Complete report step 234 (30 DAYS) at 2046-07-01 (7091 DAYS)
+
+Initializing report step 235/240 at 2046-07-01 (7091 DAYS) line 163
+Complete report step 235 (31 DAYS) at 2046-08-01 (7121 DAYS)
+
+Initializing report step 236/240 at 2046-08-01 (7121 DAYS) line 163
+Complete report step 236 (31 DAYS) at 2046-09-01 (7152 DAYS)
+
+Initializing report step 237/240 at 2046-09-01 (7152 DAYS) line 163
+Complete report step 237 (30 DAYS) at 2046-10-01 (7183 DAYS)
+
+Initializing report step 238/240 at 2046-10-01 (7183 DAYS) line 163
+Complete report step 238 (31 DAYS) at 2046-11-01 (7213 DAYS)
+
+Initializing report step 239/240 at 2046-11-01 (7213 DAYS) line 163
+Complete report step 239 (30 DAYS) at 2046-12-01 (7244 DAYS)
+
+Initializing report step 240/240 at 2046-12-01 (7244 DAYS) line 163
+Complete report step 240 (31 DAYS) at 2047-01-01 (7274 DAYS)
+
+
+Processing grid
+Total number of active cells: 2205 / total pore volume: 73071396 RB
+
+Property tree for linear solvers:
+{
+    "maxiter": "20",
+    "tol": "0.0050000000000000001",
+    "verbosity": "0",
+    "solver": "bicgstab",
+    "preconditioner": {
+        "type": "cprw",
+        "use_well_weights": "false",
+        "add_wells": "true",
+        "weight_type": "trueimpes",
+        "pre_smooth": "0",
+        "post_smooth": "1",
+        "finesmoother": {
+            "type": "paroverilu0",
+            "relaxation": "1"
+        },
+        "verbosity": "0",
+        "coarsesolver": {
+            "maxiter": "1",
+            "tol": "0.10000000000000001",
+            "solver": "loopsolver",
+            "verbosity": "0",
+            "preconditioner": {
+                "type": "amg",
+                "alpha": "0.33333333333300003",
+                "relaxation": "1",
+                "iterations": "1",
+                "coarsenTarget": "1200",
+                "pre_smooth": "1",
+                "post_smooth": "1",
+                "beta": "0",
+                "smoother": "ilu0",
+                "verbosity": "0",
+                "maxlevel": "15",
+                "skip_isolated": "0",
+                "accumulate": "1",
+                "prolongationdamping": "1",
+                "maxdistance": "2",
+                "maxconnectivity": "15",
+                "maxaggsize": "6",
+                "minaggsize": "4"
+            }
+        }
+    }
+}
+
+
+
+================ Starting main simulation loop ===============
+
+
+Report step  0/240 at day 0/7305, date = 01-Jan-2027
+Using Newton nonlinear solver.
+Restart file written for report step   0/240, date = 01-Jan-2027 00:00:00
+
+Starting time step 0, stepsize 1 days, at day 0/31, date = 01-Jan-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+Starting time step 1, stepsize 3 days, at day 1/31, date = 02-Jan-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+Starting time step 2, stepsize 9 days, at day 4/31, date = 05-Jan-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+Starting time step 3, stepsize 18 days, at day 13/31, date = 14-Jan-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  1/240 at day 31/7305, date = 01-Feb-2027
+
+Starting time step 0, stepsize 28 days, at day 31/59, date = 01-Feb-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  2/240 at day 59/7305, date = 01-Mar-2027
+
+Starting time step 0, stepsize 31 days, at day 59/90, date = 01-Mar-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  3/240 at day 90/7305, date = 01-Apr-2027
+
+Starting time step 0, stepsize 30 days, at day 90/120, date = 01-Apr-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  4/240 at day 120/7305, date = 01-May-2027
+
+Starting time step 0, stepsize 31 days, at day 120/151, date = 01-May-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  5/240 at day 151/7305, date = 01-Jun-2027
+
+Starting time step 0, stepsize 30 days, at day 151/181, date = 01-Jun-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step  6/240 at day 181/7305, date = 01-Jul-2027
+
+Starting time step 0, stepsize 31 days, at day 181/212, date = 01-Jul-2027
+ Newton its= 5, linearizations= 6 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step  7/240 at day 212/7305, date = 01-Aug-2027
+
+Starting time step 0, stepsize 31 days, at day 212/243, date = 01-Aug-2027
+    Oscillating behavior detected: Relaxation set to 0.900000
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step  8/240 at day 243/7305, date = 01-Sep-2027
+
+Starting time step 0, stepsize 30 days, at day 243/273, date = 01-Sep-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step  9/240 at day 273/7305, date = 01-Oct-2027
+
+Starting time step 0, stepsize 31 days, at day 273/304, date = 01-Oct-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 10/240 at day 304/7305, date = 01-Nov-2027
+
+Starting time step 0, stepsize 30 days, at day 304/334, date = 01-Nov-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 11/240 at day 334/7305, date = 01-Dec-2027
+
+Starting time step 0, stepsize 31 days, at day 334/365, date = 01-Dec-2027
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 12/240 at day 365/7305, date = 01-Jan-2028
+
+Starting time step 0, stepsize 31 days, at day 365/396, date = 01-Jan-2028
+Restart file written for report step  12/240, date = 01-Jan-2028 00:00:00
+ Newton its= 7, linearizations= 8 (0.0sec), linear its= 10 (0.0sec)
+
+
+Report step 13/240 at day 396/7305, date = 01-Feb-2028
+
+Starting time step 0, stepsize 29 days, at day 396/425, date = 01-Feb-2028
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 14/240 at day 425/7305, date = 01-Mar-2028
+
+Starting time step 0, stepsize 31 days, at day 425/456, date = 01-Mar-2028
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 15/240 at day 456/7305, date = 01-Apr-2028
+
+Starting time step 0, stepsize 30 days, at day 456/486, date = 01-Apr-2028
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 16/240 at day 486/7305, date = 01-May-2028
+
+Starting time step 0, stepsize 31 days, at day 486/517, date = 01-May-2028
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 17/240 at day 517/7305, date = 01-Jun-2028
+
+Starting time step 0, stepsize 30 days, at day 517/547, date = 01-Jun-2028
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 18/240 at day 547/7305, date = 01-Jul-2028
+
+Starting time step 0, stepsize 31 days, at day 547/578, date = 01-Jul-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 19/240 at day 578/7305, date = 01-Aug-2028
+
+Starting time step 0, stepsize 31 days, at day 578/609, date = 01-Aug-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 20/240 at day 609/7305, date = 01-Sep-2028
+
+Starting time step 0, stepsize 30 days, at day 609/639, date = 01-Sep-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 21/240 at day 639/7305, date = 01-Oct-2028
+
+Starting time step 0, stepsize 31 days, at day 639/670, date = 01-Oct-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 22/240 at day 670/7305, date = 01-Nov-2028
+
+Starting time step 0, stepsize 30 days, at day 670/700, date = 01-Nov-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 23/240 at day 700/7305, date = 01-Dec-2028
+
+Starting time step 0, stepsize 31 days, at day 700/731, date = 01-Dec-2028
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 24/240 at day 731/7305, date = 01-Jan-2029
+
+Starting time step 0, stepsize 31 days, at day 731/762, date = 01-Jan-2029
+Restart file written for report step  24/240, date = 01-Jan-2029 00:00:00
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 25/240 at day 762/7305, date = 01-Feb-2029
+
+Starting time step 0, stepsize 28 days, at day 762/790, date = 01-Feb-2029
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 26/240 at day 790/7305, date = 01-Mar-2029
+
+Starting time step 0, stepsize 31 days, at day 790/821, date = 01-Mar-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 27/240 at day 821/7305, date = 01-Apr-2029
+
+Starting time step 0, stepsize 30 days, at day 821/851, date = 01-Apr-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 28/240 at day 851/7305, date = 01-May-2029
+
+Starting time step 0, stepsize 31 days, at day 851/882, date = 01-May-2029
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 29/240 at day 882/7305, date = 01-Jun-2029
+
+Starting time step 0, stepsize 30 days, at day 882/912, date = 01-Jun-2029
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 30/240 at day 912/7305, date = 01-Jul-2029
+
+Starting time step 0, stepsize 31 days, at day 912/943, date = 01-Jul-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 31/240 at day 943/7305, date = 01-Aug-2029
+
+Starting time step 0, stepsize 31 days, at day 943/974, date = 01-Aug-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 32/240 at day 974/7305, date = 01-Sep-2029
+
+Starting time step 0, stepsize 30 days, at day 974/1004, date = 01-Sep-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 33/240 at day 1004/7305, date = 01-Oct-2029
+
+Starting time step 0, stepsize 31 days, at day 1004/1035, date = 01-Oct-2029
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 34/240 at day 1035/7305, date = 01-Nov-2029
+
+Starting time step 0, stepsize 30 days, at day 1035/1065, date = 01-Nov-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 35/240 at day 1065/7305, date = 01-Dec-2029
+
+Starting time step 0, stepsize 31 days, at day 1065/1096, date = 01-Dec-2029
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 36/240 at day 1096/7305, date = 01-Jan-2030
+
+Starting time step 0, stepsize 31 days, at day 1096/1127, date = 01-Jan-2030
+Restart file written for report step  36/240, date = 01-Jan-2030 00:00:00
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 37/240 at day 1127/7305, date = 01-Feb-2030
+
+Starting time step 0, stepsize 28 days, at day 1127/1155, date = 01-Feb-2030
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 38/240 at day 1155/7305, date = 01-Mar-2030
+
+Starting time step 0, stepsize 31 days, at day 1155/1186, date = 01-Mar-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 39/240 at day 1186/7305, date = 01-Apr-2030
+
+Starting time step 0, stepsize 30 days, at day 1186/1216, date = 01-Apr-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 40/240 at day 1216/7305, date = 01-May-2030
+
+Starting time step 0, stepsize 31 days, at day 1216/1247, date = 01-May-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 41/240 at day 1247/7305, date = 01-Jun-2030
+
+Starting time step 0, stepsize 30 days, at day 1247/1277, date = 01-Jun-2030
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 42/240 at day 1277/7305, date = 01-Jul-2030
+
+Starting time step 0, stepsize 31 days, at day 1277/1308, date = 01-Jul-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 43/240 at day 1308/7305, date = 01-Aug-2030
+
+Starting time step 0, stepsize 31 days, at day 1308/1339, date = 01-Aug-2030
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 44/240 at day 1339/7305, date = 01-Sep-2030
+
+Starting time step 0, stepsize 30 days, at day 1339/1369, date = 01-Sep-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 45/240 at day 1369/7305, date = 01-Oct-2030
+
+Starting time step 0, stepsize 31 days, at day 1369/1400, date = 01-Oct-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 46/240 at day 1400/7305, date = 01-Nov-2030
+
+Starting time step 0, stepsize 30 days, at day 1400/1430, date = 01-Nov-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 47/240 at day 1430/7305, date = 01-Dec-2030
+
+Starting time step 0, stepsize 31 days, at day 1430/1461, date = 01-Dec-2030
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 48/240 at day 1461/7305, date = 01-Jan-2031
+
+Starting time step 0, stepsize 31 days, at day 1461/1492, date = 01-Jan-2031
+Restart file written for report step  48/240, date = 01-Jan-2031 00:00:00
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 49/240 at day 1492/7305, date = 01-Feb-2031
+
+Starting time step 0, stepsize 28 days, at day 1492/1520, date = 01-Feb-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 50/240 at day 1520/7305, date = 01-Mar-2031
+
+Starting time step 0, stepsize 31 days, at day 1520/1551, date = 01-Mar-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 51/240 at day 1551/7305, date = 01-Apr-2031
+
+Starting time step 0, stepsize 30 days, at day 1551/1581, date = 01-Apr-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 52/240 at day 1581/7305, date = 01-May-2031
+
+Starting time step 0, stepsize 31 days, at day 1581/1612, date = 01-May-2031
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 53/240 at day 1612/7305, date = 01-Jun-2031
+
+Starting time step 0, stepsize 30 days, at day 1612/1642, date = 01-Jun-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 54/240 at day 1642/7305, date = 01-Jul-2031
+
+Starting time step 0, stepsize 31 days, at day 1642/1673, date = 01-Jul-2031
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 55/240 at day 1673/7305, date = 01-Aug-2031
+
+Starting time step 0, stepsize 31 days, at day 1673/1704, date = 01-Aug-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 56/240 at day 1704/7305, date = 01-Sep-2031
+
+Starting time step 0, stepsize 30 days, at day 1704/1734, date = 01-Sep-2031
+    Well I1 control mode changed from RATE to BHP
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  7 (0.0sec)
+
+
+Report step 57/240 at day 1734/7305, date = 01-Oct-2031
+
+Starting time step 0, stepsize 31 days, at day 1734/1765, date = 01-Oct-2031
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 58/240 at day 1765/7305, date = 01-Nov-2031
+
+Starting time step 0, stepsize 30 days, at day 1765/1795, date = 01-Nov-2031
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 59/240 at day 1795/7305, date = 01-Dec-2031
+
+Starting time step 0, stepsize 31 days, at day 1795/1826, date = 01-Dec-2031
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 60/240 at day 1826/7305, date = 01-Jan-2032
+
+Starting time step 0, stepsize 31 days, at day 1826/1857, date = 01-Jan-2032
+Restart file written for report step  60/240, date = 01-Jan-2032 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 61/240 at day 1857/7305, date = 01-Feb-2032
+
+Starting time step 0, stepsize 29 days, at day 1857/1886, date = 01-Feb-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 62/240 at day 1886/7305, date = 01-Mar-2032
+
+Starting time step 0, stepsize 31 days, at day 1886/1917, date = 01-Mar-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 63/240 at day 1917/7305, date = 01-Apr-2032
+
+Starting time step 0, stepsize 30 days, at day 1917/1947, date = 01-Apr-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 64/240 at day 1947/7305, date = 01-May-2032
+
+Starting time step 0, stepsize 31 days, at day 1947/1978, date = 01-May-2032
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 65/240 at day 1978/7305, date = 01-Jun-2032
+
+Starting time step 0, stepsize 30 days, at day 1978/2008, date = 01-Jun-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 66/240 at day 2008/7305, date = 01-Jul-2032
+
+Starting time step 0, stepsize 31 days, at day 2008/2039, date = 01-Jul-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 67/240 at day 2039/7305, date = 01-Aug-2032
+
+Starting time step 0, stepsize 31 days, at day 2039/2070, date = 01-Aug-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 68/240 at day 2070/7305, date = 01-Sep-2032
+
+Starting time step 0, stepsize 30 days, at day 2070/2100, date = 01-Sep-2032
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 69/240 at day 2100/7305, date = 01-Oct-2032
+
+Starting time step 0, stepsize 31 days, at day 2100/2131, date = 01-Oct-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 70/240 at day 2131/7305, date = 01-Nov-2032
+
+Starting time step 0, stepsize 30 days, at day 2131/2161, date = 01-Nov-2032
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 71/240 at day 2161/7305, date = 01-Dec-2032
+
+Starting time step 0, stepsize 31 days, at day 2161/2192, date = 01-Dec-2032
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 72/240 at day 2192/7305, date = 01-Jan-2033
+
+Starting time step 0, stepsize 31 days, at day 2192/2223, date = 01-Jan-2033
+Restart file written for report step  72/240, date = 01-Jan-2033 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 73/240 at day 2223/7305, date = 01-Feb-2033
+
+Starting time step 0, stepsize 28 days, at day 2223/2251, date = 01-Feb-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 74/240 at day 2251/7305, date = 01-Mar-2033
+
+Starting time step 0, stepsize 31 days, at day 2251/2282, date = 01-Mar-2033
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 75/240 at day 2282/7305, date = 01-Apr-2033
+
+Starting time step 0, stepsize 30 days, at day 2282/2312, date = 01-Apr-2033
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 76/240 at day 2312/7305, date = 01-May-2033
+
+Starting time step 0, stepsize 31 days, at day 2312/2343, date = 01-May-2033
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 77/240 at day 2343/7305, date = 01-Jun-2033
+
+Starting time step 0, stepsize 30 days, at day 2343/2373, date = 01-Jun-2033
+    Well P2 control mode changed from ORAT to LRAT
+    Well P3 control mode changed from ORAT to LRAT
+    Well I1 control mode changed from BHP to RATE
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  6 (0.0sec)
+
+
+Report step 78/240 at day 2373/7305, date = 01-Jul-2033
+
+Starting time step 0, stepsize 31 days, at day 2373/2404, date = 01-Jul-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 79/240 at day 2404/7305, date = 01-Aug-2033
+
+Starting time step 0, stepsize 31 days, at day 2404/2435, date = 01-Aug-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 80/240 at day 2435/7305, date = 01-Sep-2033
+
+Starting time step 0, stepsize 30 days, at day 2435/2465, date = 01-Sep-2033
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 81/240 at day 2465/7305, date = 01-Oct-2033
+
+Starting time step 0, stepsize 31 days, at day 2465/2496, date = 01-Oct-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  5 (0.0sec)
+
+
+Report step 82/240 at day 2496/7305, date = 01-Nov-2033
+
+Starting time step 0, stepsize 30 days, at day 2496/2526, date = 01-Nov-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  6 (0.0sec)
+
+
+Report step 83/240 at day 2526/7305, date = 01-Dec-2033
+
+Starting time step 0, stepsize 31 days, at day 2526/2557, date = 01-Dec-2033
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  6 (0.0sec)
+
+
+Report step 84/240 at day 2557/7305, date = 01-Jan-2034
+
+Starting time step 0, stepsize 31 days, at day 2557/2588, date = 01-Jan-2034
+Restart file written for report step  84/240, date = 01-Jan-2034 00:00:00
+    Well P4 control mode changed from ORAT to LRAT
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 85/240 at day 2588/7305, date = 01-Feb-2034
+
+Starting time step 0, stepsize 28 days, at day 2588/2616, date = 01-Feb-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 86/240 at day 2616/7305, date = 01-Mar-2034
+
+Starting time step 0, stepsize 31 days, at day 2616/2647, date = 01-Mar-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 87/240 at day 2647/7305, date = 01-Apr-2034
+
+Starting time step 0, stepsize 30 days, at day 2647/2677, date = 01-Apr-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 88/240 at day 2677/7305, date = 01-May-2034
+
+Starting time step 0, stepsize 31 days, at day 2677/2708, date = 01-May-2034
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 89/240 at day 2708/7305, date = 01-Jun-2034
+
+Starting time step 0, stepsize 30 days, at day 2708/2738, date = 01-Jun-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 90/240 at day 2738/7305, date = 01-Jul-2034
+
+Starting time step 0, stepsize 31 days, at day 2738/2769, date = 01-Jul-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 91/240 at day 2769/7305, date = 01-Aug-2034
+
+Starting time step 0, stepsize 31 days, at day 2769/2800, date = 01-Aug-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 92/240 at day 2800/7305, date = 01-Sep-2034
+
+Starting time step 0, stepsize 30 days, at day 2800/2830, date = 01-Sep-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 93/240 at day 2830/7305, date = 01-Oct-2034
+
+Starting time step 0, stepsize 31 days, at day 2830/2861, date = 01-Oct-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  4 (0.0sec)
+
+
+Report step 94/240 at day 2861/7305, date = 01-Nov-2034
+
+Starting time step 0, stepsize 30 days, at day 2861/2891, date = 01-Nov-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 95/240 at day 2891/7305, date = 01-Dec-2034
+
+Starting time step 0, stepsize 31 days, at day 2891/2922, date = 01-Dec-2034
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 96/240 at day 2922/7305, date = 01-Jan-2035
+
+Starting time step 0, stepsize 31 days, at day 2922/2953, date = 01-Jan-2035
+Restart file written for report step  96/240, date = 01-Jan-2035 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 97/240 at day 2953/7305, date = 01-Feb-2035
+
+Starting time step 0, stepsize 28 days, at day 2953/2981, date = 01-Feb-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 98/240 at day 2981/7305, date = 01-Mar-2035
+
+Starting time step 0, stepsize 31 days, at day 2981/3012, date = 01-Mar-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 99/240 at day 3012/7305, date = 01-Apr-2035
+
+Starting time step 0, stepsize 30 days, at day 3012/3042, date = 01-Apr-2035
+    Well P1 control mode changed from ORAT to LRAT
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 100/240 at day 3042/7305, date = 01-May-2035
+
+Starting time step 0, stepsize 31 days, at day 3042/3073, date = 01-May-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 101/240 at day 3073/7305, date = 01-Jun-2035
+
+Starting time step 0, stepsize 30 days, at day 3073/3103, date = 01-Jun-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 102/240 at day 3103/7305, date = 01-Jul-2035
+
+Starting time step 0, stepsize 31 days, at day 3103/3134, date = 01-Jul-2035
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 103/240 at day 3134/7305, date = 01-Aug-2035
+
+Starting time step 0, stepsize 31 days, at day 3134/3165, date = 01-Aug-2035
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 104/240 at day 3165/7305, date = 01-Sep-2035
+
+Starting time step 0, stepsize 30 days, at day 3165/3195, date = 01-Sep-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 105/240 at day 3195/7305, date = 01-Oct-2035
+
+Starting time step 0, stepsize 31 days, at day 3195/3226, date = 01-Oct-2035
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 106/240 at day 3226/7305, date = 01-Nov-2035
+
+Starting time step 0, stepsize 30 days, at day 3226/3256, date = 01-Nov-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 107/240 at day 3256/7305, date = 01-Dec-2035
+
+Starting time step 0, stepsize 31 days, at day 3256/3287, date = 01-Dec-2035
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 108/240 at day 3287/7305, date = 01-Jan-2036
+
+Starting time step 0, stepsize 31 days, at day 3287/3318, date = 01-Jan-2036
+Restart file written for report step 108/240, date = 01-Jan-2036 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 109/240 at day 3318/7305, date = 01-Feb-2036
+
+Starting time step 0, stepsize 29 days, at day 3318/3347, date = 01-Feb-2036
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 110/240 at day 3347/7305, date = 01-Mar-2036
+
+Starting time step 0, stepsize 31 days, at day 3347/3378, date = 01-Mar-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 111/240 at day 3378/7305, date = 01-Apr-2036
+
+Starting time step 0, stepsize 30 days, at day 3378/3408, date = 01-Apr-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 112/240 at day 3408/7305, date = 01-May-2036
+
+Starting time step 0, stepsize 31 days, at day 3408/3439, date = 01-May-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 113/240 at day 3439/7305, date = 01-Jun-2036
+
+Starting time step 0, stepsize 30 days, at day 3439/3469, date = 01-Jun-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 114/240 at day 3469/7305, date = 01-Jul-2036
+
+Starting time step 0, stepsize 31 days, at day 3469/3500, date = 01-Jul-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 115/240 at day 3500/7305, date = 01-Aug-2036
+
+Starting time step 0, stepsize 31 days, at day 3500/3531, date = 01-Aug-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 116/240 at day 3531/7305, date = 01-Sep-2036
+
+Starting time step 0, stepsize 30 days, at day 3531/3561, date = 01-Sep-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 117/240 at day 3561/7305, date = 01-Oct-2036
+
+Starting time step 0, stepsize 31 days, at day 3561/3592, date = 01-Oct-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 118/240 at day 3592/7305, date = 01-Nov-2036
+
+Starting time step 0, stepsize 30 days, at day 3592/3622, date = 01-Nov-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 119/240 at day 3622/7305, date = 01-Dec-2036
+
+Starting time step 0, stepsize 31 days, at day 3622/3653, date = 01-Dec-2036
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 120/240 at day 3653/7305, date = 01-Jan-2037
+
+Starting time step 0, stepsize 31 days, at day 3653/3684, date = 01-Jan-2037
+Restart file written for report step 120/240, date = 01-Jan-2037 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 121/240 at day 3684/7305, date = 01-Feb-2037
+
+Starting time step 0, stepsize 28 days, at day 3684/3712, date = 01-Feb-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 122/240 at day 3712/7305, date = 01-Mar-2037
+
+Starting time step 0, stepsize 31 days, at day 3712/3743, date = 01-Mar-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 123/240 at day 3743/7305, date = 01-Apr-2037
+
+Starting time step 0, stepsize 30 days, at day 3743/3773, date = 01-Apr-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 124/240 at day 3773/7305, date = 01-May-2037
+
+Starting time step 0, stepsize 31 days, at day 3773/3804, date = 01-May-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 125/240 at day 3804/7305, date = 01-Jun-2037
+
+Starting time step 0, stepsize 30 days, at day 3804/3834, date = 01-Jun-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 126/240 at day 3834/7305, date = 01-Jul-2037
+
+Starting time step 0, stepsize 31 days, at day 3834/3865, date = 01-Jul-2037
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 127/240 at day 3865/7305, date = 01-Aug-2037
+
+Starting time step 0, stepsize 31 days, at day 3865/3896, date = 01-Aug-2037
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 128/240 at day 3896/7305, date = 01-Sep-2037
+
+Starting time step 0, stepsize 30 days, at day 3896/3926, date = 01-Sep-2037
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 129/240 at day 3926/7305, date = 01-Oct-2037
+
+Starting time step 0, stepsize 31 days, at day 3926/3957, date = 01-Oct-2037
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 130/240 at day 3957/7305, date = 01-Nov-2037
+
+Starting time step 0, stepsize 30 days, at day 3957/3987, date = 01-Nov-2037
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 131/240 at day 3987/7305, date = 01-Dec-2037
+
+Starting time step 0, stepsize 31 days, at day 3987/4018, date = 01-Dec-2037
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 132/240 at day 4018/7305, date = 01-Jan-2038
+
+Starting time step 0, stepsize 31 days, at day 4018/4049, date = 01-Jan-2038
+Restart file written for report step 132/240, date = 01-Jan-2038 00:00:00
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 133/240 at day 4049/7305, date = 01-Feb-2038
+
+Starting time step 0, stepsize 28 days, at day 4049/4077, date = 01-Feb-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 134/240 at day 4077/7305, date = 01-Mar-2038
+
+Starting time step 0, stepsize 31 days, at day 4077/4108, date = 01-Mar-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 135/240 at day 4108/7305, date = 01-Apr-2038
+
+Starting time step 0, stepsize 30 days, at day 4108/4138, date = 01-Apr-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 136/240 at day 4138/7305, date = 01-May-2038
+
+Starting time step 0, stepsize 31 days, at day 4138/4169, date = 01-May-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 137/240 at day 4169/7305, date = 01-Jun-2038
+
+Starting time step 0, stepsize 30 days, at day 4169/4199, date = 01-Jun-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 138/240 at day 4199/7305, date = 01-Jul-2038
+
+Starting time step 0, stepsize 31 days, at day 4199/4230, date = 01-Jul-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 139/240 at day 4230/7305, date = 01-Aug-2038
+
+Starting time step 0, stepsize 31 days, at day 4230/4261, date = 01-Aug-2038
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 140/240 at day 4261/7305, date = 01-Sep-2038
+
+Starting time step 0, stepsize 30 days, at day 4261/4291, date = 01-Sep-2038
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 141/240 at day 4291/7305, date = 01-Oct-2038
+
+Starting time step 0, stepsize 31 days, at day 4291/4322, date = 01-Oct-2038
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 142/240 at day 4322/7305, date = 01-Nov-2038
+
+Starting time step 0, stepsize 30 days, at day 4322/4352, date = 01-Nov-2038
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 143/240 at day 4352/7305, date = 01-Dec-2038
+
+Starting time step 0, stepsize 31 days, at day 4352/4383, date = 01-Dec-2038
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 144/240 at day 4383/7305, date = 01-Jan-2039
+
+Starting time step 0, stepsize 31 days, at day 4383/4414, date = 01-Jan-2039
+Restart file written for report step 144/240, date = 01-Jan-2039 00:00:00
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 145/240 at day 4414/7305, date = 01-Feb-2039
+
+Starting time step 0, stepsize 28 days, at day 4414/4442, date = 01-Feb-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 146/240 at day 4442/7305, date = 01-Mar-2039
+
+Starting time step 0, stepsize 31 days, at day 4442/4473, date = 01-Mar-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 147/240 at day 4473/7305, date = 01-Apr-2039
+
+Starting time step 0, stepsize 30 days, at day 4473/4503, date = 01-Apr-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 148/240 at day 4503/7305, date = 01-May-2039
+
+Starting time step 0, stepsize 31 days, at day 4503/4534, date = 01-May-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 149/240 at day 4534/7305, date = 01-Jun-2039
+
+Starting time step 0, stepsize 30 days, at day 4534/4564, date = 01-Jun-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 150/240 at day 4564/7305, date = 01-Jul-2039
+
+Starting time step 0, stepsize 31 days, at day 4564/4595, date = 01-Jul-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 151/240 at day 4595/7305, date = 01-Aug-2039
+
+Starting time step 0, stepsize 31 days, at day 4595/4626, date = 01-Aug-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 152/240 at day 4626/7305, date = 01-Sep-2039
+
+Starting time step 0, stepsize 30 days, at day 4626/4656, date = 01-Sep-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 153/240 at day 4656/7305, date = 01-Oct-2039
+
+Starting time step 0, stepsize 31 days, at day 4656/4687, date = 01-Oct-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 154/240 at day 4687/7305, date = 01-Nov-2039
+
+Starting time step 0, stepsize 30 days, at day 4687/4717, date = 01-Nov-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 155/240 at day 4717/7305, date = 01-Dec-2039
+
+Starting time step 0, stepsize 31 days, at day 4717/4748, date = 01-Dec-2039
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 156/240 at day 4748/7305, date = 01-Jan-2040
+
+Starting time step 0, stepsize 31 days, at day 4748/4779, date = 01-Jan-2040
+Restart file written for report step 156/240, date = 01-Jan-2040 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 157/240 at day 4779/7305, date = 01-Feb-2040
+
+Starting time step 0, stepsize 29 days, at day 4779/4808, date = 01-Feb-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 158/240 at day 4808/7305, date = 01-Mar-2040
+
+Starting time step 0, stepsize 31 days, at day 4808/4839, date = 01-Mar-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 159/240 at day 4839/7305, date = 01-Apr-2040
+
+Starting time step 0, stepsize 30 days, at day 4839/4869, date = 01-Apr-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 160/240 at day 4869/7305, date = 01-May-2040
+
+Starting time step 0, stepsize 31 days, at day 4869/4900, date = 01-May-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 161/240 at day 4900/7305, date = 01-Jun-2040
+
+Starting time step 0, stepsize 30 days, at day 4900/4930, date = 01-Jun-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 162/240 at day 4930/7305, date = 01-Jul-2040
+
+Starting time step 0, stepsize 31 days, at day 4930/4961, date = 01-Jul-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 163/240 at day 4961/7305, date = 01-Aug-2040
+
+Starting time step 0, stepsize 31 days, at day 4961/4992, date = 01-Aug-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 164/240 at day 4992/7305, date = 01-Sep-2040
+
+Starting time step 0, stepsize 30 days, at day 4992/5022, date = 01-Sep-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 165/240 at day 5022/7305, date = 01-Oct-2040
+
+Starting time step 0, stepsize 31 days, at day 5022/5053, date = 01-Oct-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 166/240 at day 5053/7305, date = 01-Nov-2040
+
+Starting time step 0, stepsize 30 days, at day 5053/5083, date = 01-Nov-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 167/240 at day 5083/7305, date = 01-Dec-2040
+
+Starting time step 0, stepsize 31 days, at day 5083/5114, date = 01-Dec-2040
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 168/240 at day 5114/7305, date = 01-Jan-2041
+
+Starting time step 0, stepsize 31 days, at day 5114/5145, date = 01-Jan-2041
+Restart file written for report step 168/240, date = 01-Jan-2041 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 169/240 at day 5145/7305, date = 01-Feb-2041
+
+Starting time step 0, stepsize 28 days, at day 5145/5173, date = 01-Feb-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 170/240 at day 5173/7305, date = 01-Mar-2041
+
+Starting time step 0, stepsize 31 days, at day 5173/5204, date = 01-Mar-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 171/240 at day 5204/7305, date = 01-Apr-2041
+
+Starting time step 0, stepsize 30 days, at day 5204/5234, date = 01-Apr-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 172/240 at day 5234/7305, date = 01-May-2041
+
+Starting time step 0, stepsize 31 days, at day 5234/5265, date = 01-May-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 173/240 at day 5265/7305, date = 01-Jun-2041
+
+Starting time step 0, stepsize 30 days, at day 5265/5295, date = 01-Jun-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 174/240 at day 5295/7305, date = 01-Jul-2041
+
+Starting time step 0, stepsize 31 days, at day 5295/5326, date = 01-Jul-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 175/240 at day 5326/7305, date = 01-Aug-2041
+
+Starting time step 0, stepsize 31 days, at day 5326/5357, date = 01-Aug-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 176/240 at day 5357/7305, date = 01-Sep-2041
+
+Starting time step 0, stepsize 30 days, at day 5357/5387, date = 01-Sep-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 177/240 at day 5387/7305, date = 01-Oct-2041
+
+Starting time step 0, stepsize 31 days, at day 5387/5418, date = 01-Oct-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 178/240 at day 5418/7305, date = 01-Nov-2041
+
+Starting time step 0, stepsize 30 days, at day 5418/5448, date = 01-Nov-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 179/240 at day 5448/7305, date = 01-Dec-2041
+
+Starting time step 0, stepsize 31 days, at day 5448/5479, date = 01-Dec-2041
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 180/240 at day 5479/7305, date = 01-Jan-2042
+
+Starting time step 0, stepsize 31 days, at day 5479/5510, date = 01-Jan-2042
+Restart file written for report step 180/240, date = 01-Jan-2042 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 181/240 at day 5510/7305, date = 01-Feb-2042
+
+Starting time step 0, stepsize 28 days, at day 5510/5538, date = 01-Feb-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 182/240 at day 5538/7305, date = 01-Mar-2042
+
+Starting time step 0, stepsize 31 days, at day 5538/5569, date = 01-Mar-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 183/240 at day 5569/7305, date = 01-Apr-2042
+
+Starting time step 0, stepsize 30 days, at day 5569/5599, date = 01-Apr-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 184/240 at day 5599/7305, date = 01-May-2042
+
+Starting time step 0, stepsize 31 days, at day 5599/5630, date = 01-May-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 185/240 at day 5630/7305, date = 01-Jun-2042
+
+Starting time step 0, stepsize 30 days, at day 5630/5660, date = 01-Jun-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 186/240 at day 5660/7305, date = 01-Jul-2042
+
+Starting time step 0, stepsize 31 days, at day 5660/5691, date = 01-Jul-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 187/240 at day 5691/7305, date = 01-Aug-2042
+
+Starting time step 0, stepsize 31 days, at day 5691/5722, date = 01-Aug-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 188/240 at day 5722/7305, date = 01-Sep-2042
+
+Starting time step 0, stepsize 30 days, at day 5722/5752, date = 01-Sep-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 189/240 at day 5752/7305, date = 01-Oct-2042
+
+Starting time step 0, stepsize 31 days, at day 5752/5783, date = 01-Oct-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 190/240 at day 5783/7305, date = 01-Nov-2042
+
+Starting time step 0, stepsize 30 days, at day 5783/5813, date = 01-Nov-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 191/240 at day 5813/7305, date = 01-Dec-2042
+
+Starting time step 0, stepsize 31 days, at day 5813/5844, date = 01-Dec-2042
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 192/240 at day 5844/7305, date = 01-Jan-2043
+
+Starting time step 0, stepsize 31 days, at day 5844/5875, date = 01-Jan-2043
+Restart file written for report step 192/240, date = 01-Jan-2043 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 193/240 at day 5875/7305, date = 01-Feb-2043
+
+Starting time step 0, stepsize 28 days, at day 5875/5903, date = 01-Feb-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 194/240 at day 5903/7305, date = 01-Mar-2043
+
+Starting time step 0, stepsize 31 days, at day 5903/5934, date = 01-Mar-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 195/240 at day 5934/7305, date = 01-Apr-2043
+
+Starting time step 0, stepsize 30 days, at day 5934/5964, date = 01-Apr-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 196/240 at day 5964/7305, date = 01-May-2043
+
+Starting time step 0, stepsize 31 days, at day 5964/5995, date = 01-May-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 197/240 at day 5995/7305, date = 01-Jun-2043
+
+Starting time step 0, stepsize 30 days, at day 5995/6025, date = 01-Jun-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 198/240 at day 6025/7305, date = 01-Jul-2043
+
+Starting time step 0, stepsize 31 days, at day 6025/6056, date = 01-Jul-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 199/240 at day 6056/7305, date = 01-Aug-2043
+
+Starting time step 0, stepsize 31 days, at day 6056/6087, date = 01-Aug-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 200/240 at day 6087/7305, date = 01-Sep-2043
+
+Starting time step 0, stepsize 30 days, at day 6087/6117, date = 01-Sep-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 201/240 at day 6117/7305, date = 01-Oct-2043
+
+Starting time step 0, stepsize 31 days, at day 6117/6148, date = 01-Oct-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 202/240 at day 6148/7305, date = 01-Nov-2043
+
+Starting time step 0, stepsize 30 days, at day 6148/6178, date = 01-Nov-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 203/240 at day 6178/7305, date = 01-Dec-2043
+
+Starting time step 0, stepsize 31 days, at day 6178/6209, date = 01-Dec-2043
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 204/240 at day 6209/7305, date = 01-Jan-2044
+
+Starting time step 0, stepsize 31 days, at day 6209/6240, date = 01-Jan-2044
+Restart file written for report step 204/240, date = 01-Jan-2044 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 205/240 at day 6240/7305, date = 01-Feb-2044
+
+Starting time step 0, stepsize 29 days, at day 6240/6269, date = 01-Feb-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 206/240 at day 6269/7305, date = 01-Mar-2044
+
+Starting time step 0, stepsize 31 days, at day 6269/6300, date = 01-Mar-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 207/240 at day 6300/7305, date = 01-Apr-2044
+
+Starting time step 0, stepsize 30 days, at day 6300/6330, date = 01-Apr-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 208/240 at day 6330/7305, date = 01-May-2044
+
+Starting time step 0, stepsize 31 days, at day 6330/6361, date = 01-May-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 209/240 at day 6361/7305, date = 01-Jun-2044
+
+Starting time step 0, stepsize 30 days, at day 6361/6391, date = 01-Jun-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 210/240 at day 6391/7305, date = 01-Jul-2044
+
+Starting time step 0, stepsize 31 days, at day 6391/6422, date = 01-Jul-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 211/240 at day 6422/7305, date = 01-Aug-2044
+
+Starting time step 0, stepsize 31 days, at day 6422/6453, date = 01-Aug-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 212/240 at day 6453/7305, date = 01-Sep-2044
+
+Starting time step 0, stepsize 30 days, at day 6453/6483, date = 01-Sep-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 213/240 at day 6483/7305, date = 01-Oct-2044
+
+Starting time step 0, stepsize 31 days, at day 6483/6514, date = 01-Oct-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 214/240 at day 6514/7305, date = 01-Nov-2044
+
+Starting time step 0, stepsize 30 days, at day 6514/6544, date = 01-Nov-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 215/240 at day 6544/7305, date = 01-Dec-2044
+
+Starting time step 0, stepsize 31 days, at day 6544/6575, date = 01-Dec-2044
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 216/240 at day 6575/7305, date = 01-Jan-2045
+
+Starting time step 0, stepsize 31 days, at day 6575/6606, date = 01-Jan-2045
+Restart file written for report step 216/240, date = 01-Jan-2045 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 217/240 at day 6606/7305, date = 01-Feb-2045
+
+Starting time step 0, stepsize 28 days, at day 6606/6634, date = 01-Feb-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 218/240 at day 6634/7305, date = 01-Mar-2045
+
+Starting time step 0, stepsize 31 days, at day 6634/6665, date = 01-Mar-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 219/240 at day 6665/7305, date = 01-Apr-2045
+
+Starting time step 0, stepsize 30 days, at day 6665/6695, date = 01-Apr-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 220/240 at day 6695/7305, date = 01-May-2045
+
+Starting time step 0, stepsize 31 days, at day 6695/6726, date = 01-May-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 221/240 at day 6726/7305, date = 01-Jun-2045
+
+Starting time step 0, stepsize 30 days, at day 6726/6756, date = 01-Jun-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 222/240 at day 6756/7305, date = 01-Jul-2045
+
+Starting time step 0, stepsize 31 days, at day 6756/6787, date = 01-Jul-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 223/240 at day 6787/7305, date = 01-Aug-2045
+
+Starting time step 0, stepsize 31 days, at day 6787/6818, date = 01-Aug-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 224/240 at day 6818/7305, date = 01-Sep-2045
+
+Starting time step 0, stepsize 30 days, at day 6818/6848, date = 01-Sep-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 225/240 at day 6848/7305, date = 01-Oct-2045
+
+Starting time step 0, stepsize 31 days, at day 6848/6879, date = 01-Oct-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 226/240 at day 6879/7305, date = 01-Nov-2045
+
+Starting time step 0, stepsize 30 days, at day 6879/6909, date = 01-Nov-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 227/240 at day 6909/7305, date = 01-Dec-2045
+
+Starting time step 0, stepsize 31 days, at day 6909/6940, date = 01-Dec-2045
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 228/240 at day 6940/7305, date = 01-Jan-2046
+
+Starting time step 0, stepsize 31 days, at day 6940/6971, date = 01-Jan-2046
+Restart file written for report step 228/240, date = 01-Jan-2046 00:00:00
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 229/240 at day 6971/7305, date = 01-Feb-2046
+
+Starting time step 0, stepsize 28 days, at day 6971/6999, date = 01-Feb-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 230/240 at day 6999/7305, date = 01-Mar-2046
+
+Starting time step 0, stepsize 31 days, at day 6999/7030, date = 01-Mar-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 231/240 at day 7030/7305, date = 01-Apr-2046
+
+Starting time step 0, stepsize 30 days, at day 7030/7060, date = 01-Apr-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 232/240 at day 7060/7305, date = 01-May-2046
+
+Starting time step 0, stepsize 31 days, at day 7060/7091, date = 01-May-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 233/240 at day 7091/7305, date = 01-Jun-2046
+
+Starting time step 0, stepsize 30 days, at day 7091/7121, date = 01-Jun-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 234/240 at day 7121/7305, date = 01-Jul-2046
+
+Starting time step 0, stepsize 31 days, at day 7121/7152, date = 01-Jul-2046
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 235/240 at day 7152/7305, date = 01-Aug-2046
+
+Starting time step 0, stepsize 31 days, at day 7152/7183, date = 01-Aug-2046
+P1 will be shut due to ratio economic limit
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 236/240 at day 7183/7305, date = 01-Sep-2046
+
+Starting time step 0, stepsize 30 days, at day 7183/7213, date = 01-Sep-2046
+ Newton its= 4, linearizations= 5 (0.0sec), linear its=  3 (0.0sec)
+
+
+Report step 237/240 at day 7213/7305, date = 01-Oct-2046
+
+Starting time step 0, stepsize 31 days, at day 7213/7244, date = 01-Oct-2046
+P4 will be shut due to ratio economic limit
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 238/240 at day 7244/7305, date = 01-Nov-2046
+
+Starting time step 0, stepsize 30 days, at day 7244/7274, date = 01-Nov-2046
+P2 will be shut due to ratio economic limit
+ Newton its= 2, linearizations= 3 (0.0sec), linear its=  2 (0.0sec)
+
+
+Report step 239/240 at day 7274/7305, date = 01-Dec-2046
+
+Starting time step 0, stepsize 31 days, at day 7274/7305, date = 01-Dec-2046
+ Newton its= 3, linearizations= 4 (0.0sec), linear its=  4 (0.0sec)
+
+Restart file written for report step 240/240, date = 01-Jan-2047 00:00:00
+
+
+================    End of simulation     ===============
+
+Number of MPI processes:         1
+Threads per MPI process:         2
+Setup time:                      0.06 s
+  Deck input:                    0.02 s
+Number of timesteps:           243
+Simulation time:                 6.97 s
+  Assembly time:                 2.98 s (Wasted: 0.0 s; 0.0%)
+    Well assembly:               0.18 s (Wasted: 0.0 s; 0.0%)
+  Linear solve time:             2.50 s (Wasted: 0.0 s; 0.0%)
+    Linear setup:                1.74 s (Wasted: 0.0 s; 0.0%)
+  Props/update time:             0.59 s (Wasted: 0.0 s; 0.0%)
+  Pre/post step:                 0.67 s (Wasted: 0.0 s; 0.0%)
+  Output write time:             0.08 s
+Overall Linearizations:        818      (Wasted:     0; 0.0%)
+Overall Newton Iterations:     575      (Wasted:     0; 0.0%)
+Overall Linear Iterations:     630      (Wasted:     0; 0.0%)
+
+
+
+Error summary:
+Warnings          0
+Info              865
+Errors            0
+Bugs              0
+Debug             0
+Problems          0
+

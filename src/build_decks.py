@@ -1,0 +1,414 @@
+"""
+Generate simulation decks from reservoir_model.py:
+
+  cmg/<CASE>.dat           CMG IMEX black-oil deck (run with CMG Launcher / IMEX)
+  cmg/include/*.inc        grid property arrays for IMEX
+  opm/<CASE>.DATA          equivalent ECLIPSE-format deck for OPM Flow
+  opm/include/*.INC        grid / PVT / SCAL include files for OPM
+
+Usage:  python src/build_decks.py
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+import reservoir_model as m
+
+ROOT = Path(__file__).resolve().parents[1]
+CMG_DIR = ROOT / "cmg"
+OPM_DIR = ROOT / "opm"
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def fmt_array(values, per_line=8, fmt="{:.6g}"):
+    vals = [fmt.format(v) for v in np.ravel(values)]
+    return "\n".join(" ".join(vals[i:i + per_line]) for i in range(0, len(vals), per_line))
+
+
+# ==========================================================================
+# CMG IMEX
+# ==========================================================================
+def write_cmg_includes(poro, permx):
+    inc = CMG_DIR / "include"
+    inc.mkdir(parents=True, exist_ok=True)
+    # Natural ordering (I fastest, then J, then K from top) -- same as ECLIPSE
+    (inc / "por.inc").write_text("** Porosity, natural order (I,J,K), K=1 at top\n*POR *ALL\n"
+                                 + fmt_array(poro) + "\n")
+    (inc / "permi.inc").write_text("** Permeability I (mD), natural order\n*PERMI *ALL\n"
+                                   + fmt_array(permx) + "\n")
+
+
+def cmg_pvt_block():
+    t = m.pvt_table()
+    lines = ["*MODEL *BLACKOIL", "*PVT *BG 1",
+             "**      p(psia)    rs(scf/STB)  bo(rb/STB)  bg(rb/scf)    viso(cp)   visg(cp)"]
+    for i in range(len(t["p"])):
+        lines.append(f"  {t['p'][i]:10.1f} {t['rs'][i]:12.3f} {t['bo'][i]:11.5f} "
+                     f"{t['bg'][i]:12.7f} {t['muo'][i]:10.5f} {t['mug'][i]:10.6f}")
+    lines += [
+        f"*DENSITY *OIL   {m.RHO_O_SC:.4f}",
+        f"*DENSITY *GAS   {m.RHO_G_SC:.5f}",
+        f"*DENSITY *WATER {m.RHO_W_SC:.4f}",
+        f"*CO    {m.CO:.4E}",
+        f"*CVO   {m.CVO:.4E}",
+        f"*BWI   {m.BW_REF:.4f}",
+        f"*CW    {m.CW:.4E}",
+        f"*REFPW {m.P_REF_W:.1f}",
+        f"*VWI   {m.MU_W:.4f}",
+        "*CVW   0.0",
+    ]
+    return "\n".join(lines)
+
+
+def cmg_rockfluid_block():
+    sw, krw, krow = m.swof_table()
+    sg, krg, krog = m.sgof_table()
+    lines = ["*ROCKFLUID", "*RPT 1", "*KROIL *STONE2 *SWSG", "*SWT",
+             "**     sw          krw         krow"]
+    lines += [f"  {a:9.4f} {b:12.6f} {c:12.6f}" for a, b, c in zip(sw, krw, krow)]
+    lines += ["*SLT", "**     sl          krg         krog"]
+    # SLT is tabulated in increasing liquid saturation Sl = 1 - Sg
+    for a, b, c in sorted(zip(1 - sg, krg, krog)):
+        lines.append(f"  {a:9.4f} {b:12.6f} {c:12.6f}")
+    return "\n".join(lines)
+
+
+def cmg_well_block(case):
+    lines = ["*DTWELL 1.0", ""]
+    for w in case.wells:
+        lines.append(f"*WELL '{w.name}'")
+    lines.append("")
+    for w in case.wells:
+        if w.kind == "PROD":
+            lines += [f"*PRODUCER '{w.name}'",
+                      f"*OPERATE *MAX *STO {m.PROD_ORAT:.1f} *CONT *REPEAT",
+                      f"*OPERATE *MAX *STL {m.PROD_LRAT_MAX:.1f} *CONT *REPEAT",
+                      f"*OPERATE *MIN *BHP {m.PROD_BHP_MIN:.1f} *CONT *REPEAT",
+                      f"*MONITOR *MIN *STO {m.ECON_MIN_ORAT:.1f} *SHUTIN",
+                      f"*MONITOR *WCUT {m.ECON_MAX_WCT:.2f} *SHUTIN"]
+        else:
+            lines += [f"*INJECTOR '{w.name}'",
+                      "*INCOMP *WATER",
+                      f"*OPERATE *MAX *STW {m.INJ_WRAT:.1f} *CONT *REPEAT",
+                      f"*OPERATE *MAX *BHP {m.INJ_BHP_MAX:.1f} *CONT *REPEAT"]
+        lines += ["**          rw    geofac  wfrac  skin",
+                  f"*GEOMETRY *K {m.RW:.3f}  0.37   1.0    0.0",
+                  f"*PERF *GEOA '{w.name}'",
+                  "**  if   jf   kf   ff"]
+        lines += [f"    {w.i:3d}  {w.j:3d}  {k:3d}  1.0" for k in range(w.k1, w.k2 + 1)]
+        lines.append("")
+    if case.inj_start is not None:
+        lines.append("*SHUTIN " + " ".join(f"'{w.name}'" for w in case.wells if w.kind == "INJ"))
+    return "\n".join(lines)
+
+
+def write_cmg_deck(case):
+    d = m.START
+    dtop = f"{m.NX * m.NY}*{m.TOP_DEPTH:.1f}"
+    dk = " ".join(f"{v:.1f}" for v in m.DZ)
+    sched = []
+    for rd in m.report_dates():
+        if case.inj_start is not None and rd == case.inj_start:
+            sched.append(f"*DATE {rd.year} {rd.month:02d} {rd.day:02d}")
+            sched.append("** Start water injection (pressure maintenance)")
+            sched.append("*OPEN " + " ".join(f"'{w.name}'" for w in case.wells if w.kind == "INJ"))
+        else:
+            sched.append(f"*DATE {rd.year} {rd.month:02d} {rd.day:02d}")
+
+    deck = f"""\
+** ==========================================================================
+**  CMG IMEX black-oil deck  -  generated by src/build_decks.py
+**  Case : {case.name}  -  {case.title}
+**  Units: FIELD.  Do not edit by hand; change src/reservoir_model.py instead.
+** ==========================================================================
+
+RESULTS SIMULATOR IMEX
+
+** ------------------------------ I/O CONTROL ------------------------------
+*TITLE1 'Synthetic layered sandstone reservoir'
+*TITLE2 '{case.name}: {case.title}'
+*INUNIT *FIELD
+*WPRN   *WELL   *TIME
+*WPRN   *GRID   *TIME
+*OUTPRN *WELL   *BRIEF
+*OUTPRN *RES    *NONE
+*OUTPRN *GRID   *PRES *SO *SW *SG
+*WSRF   *WELL   1
+*WSRF   *GRID   *TIME
+*OUTSRF *GRID   *PRES *SO *SW *SG *BPP
+*DIARY  *CHANGES
+
+** --------------------------- RESERVOIR DESCRIPTION -----------------------
+*GRID *CART {m.NX} {m.NY} {m.NZ}
+*KDIR *DOWN
+*DI *CON {m.DX:.1f}
+*DJ *CON {m.DY:.1f}
+*DK *KVAR {dk}
+*DTOP {dtop}
+
+*INCLUDE 'include/por.inc'
+*INCLUDE 'include/permi.inc'
+*PERMJ *EQUALSI
+*PERMK *EQUALSI * {m.KV_KH}
+
+*PRPOR {m.P_REF_ROCK:.1f}
+*CPOR  {m.CR:.2E}
+
+** ------------------------------ FLUID MODEL ------------------------------
+{cmg_pvt_block()}
+
+** ----------------------------- ROCK-FLUID DATA ----------------------------
+{cmg_rockfluid_block()}
+
+** ------------------------------ INITIAL CONDITIONS -----------------------
+*INITIAL
+*VERTICAL *BLOCK_CENTER *WATER_OIL
+*PB *CON {m.P_BUBBLE:.1f}
+*REFDEPTH {m.DATUM_DEPTH:.1f}
+*REFPRES  {m.P_INIT:.1f}
+*DWOC     {m.OWC_DEPTH:.1f}
+
+** ------------------------------ NUMERICAL CONTROL ------------------------
+*NUMERICAL
+*DTMAX 31.0
+
+** ------------------------------ WELL DATA / RECURRENT --------------------
+*RUN
+*DATE {d.year} {d.month:02d} {d.day:02d}
+{cmg_well_block(case)}
+
+{chr(10).join(sched)}
+*STOP
+"""
+    (CMG_DIR / f"{case.name}.dat").write_text(deck)
+
+
+# ==========================================================================
+# OPM Flow (ECLIPSE format)
+# ==========================================================================
+def write_opm_includes(poro, permx):
+    inc = OPM_DIR / "include"
+    inc.mkdir(parents=True, exist_ok=True)
+    (inc / "PORO.INC").write_text("PORO\n" + fmt_array(poro) + "\n/\n")
+    (inc / "PERMX.INC").write_text("PERMX\n" + fmt_array(permx) + "\n/\n")
+
+    # --- PVT ---
+    t = m.pvt_table()
+    pvto = ["PVTO",
+            "-- Rs(Mscf/STB)  P(psia)   Bo(rb/STB)   muo(cp)"]
+    for i in range(len(t["p"])):
+        ps, rs = t["p"][i], t["rs"][i] / 1000.0
+        bob, mub = t["bo"][i], t["muo"][i]
+        pvto.append(f"  {rs:9.5f}  {ps:8.1f}  {bob:9.5f}  {mub:9.5f}")
+        if ps < m.P_MAX_UNDERSAT:
+            p2 = m.P_MAX_UNDERSAT
+            dp = p2 - ps
+            pvto.append(f"             {p2:8.1f}  {bob * (1 - m.CO * dp):9.5f}  "
+                        f"{mub + m.CVO * dp:9.5f}")
+        pvto[-1] += " /"
+    pvto.append("/")
+    pvdg = ["PVDG", "-- P(psia)  Bg(rb/Mscf)  mug(cp)"]
+    pvdg += [f"  {p:8.1f}  {bg * 1000:10.5f}  {mu:9.6f}"
+             for p, bg, mu in zip(t["p"], t["bg"], t["mug"])]
+    pvdg.append("/")
+    pvt = "\n".join(pvto) + "\n\n" + "\n".join(pvdg) + f"""
+
+PVTW
+-- Pref    Bw      cw        muw    viscosibility
+  {m.P_REF_W:.1f}  {m.BW_REF:.4f}  {m.CW:.3E}  {m.MU_W:.4f}  0.0 /
+
+DENSITY
+-- oil      water    gas   (lb/ft3)
+  {m.RHO_O_SC:.4f}  {m.RHO_W_SC:.4f}  {m.RHO_G_SC:.5f} /
+
+ROCK
+  {m.P_REF_ROCK:.1f}  {m.CR:.2E} /
+"""
+    (inc / "PVT.INC").write_text(pvt)
+
+    sw, krw, krow = m.swof_table()
+    sg, krg, krog = m.sgof_table()
+    scal = ["SWOF", "-- Sw        krw          krow       Pcow"]
+    scal += [f"  {a:8.4f}  {b:11.6f}  {c:11.6f}  0.0" for a, b, c in zip(sw, krw, krow)]
+    scal += ["/", "", "SGOF", "-- Sg        krg          krog       Pcog"]
+    scal += [f"  {a:8.4f}  {b:11.6f}  {c:11.6f}  0.0" for a, b, c in zip(sg, krg, krog)]
+    scal += ["/", ""]
+    (inc / "SCAL.INC").write_text("\n".join(scal))
+
+
+SUMMARY_KW = """\
+FOPR
+FWPR
+FGPR
+FLPR
+FWIR
+FOPT
+FWPT
+FGPT
+FWIT
+FPR
+FOIP
+FGIP
+FWIP
+FWCT
+FGOR
+FOE
+FVPR
+FVIR
+WOPR
+/
+WWPR
+/
+WGPR
+/
+WWIR
+/
+WOPT
+/
+WWPT
+/
+WGPT
+/
+WWCT
+/
+WGOR
+/
+WBHP
+/
+WSTAT
+/
+"""
+
+
+def write_opm_deck(case):
+    nxy = m.NX * m.NY
+    dz = " ".join(f"{nxy}*{v:.1f}" for v in m.DZ)
+    d = m.START
+    nwells = len(case.wells)
+
+    welspecs, compdat, wconprod, wconinje = [], [], [], []
+    for w in case.wells:
+        phase = "OIL" if w.kind == "PROD" else "WATER"
+        welspecs.append(f" '{w.name}' 'G1' {w.i} {w.j} 1* '{phase}' /")
+        compdat.append(f" '{w.name}' {w.i} {w.j} {w.k1} {w.k2} 'OPEN' 1* 1* {2 * m.RW:.3f} /")
+        if w.kind == "PROD":
+            wconprod.append(f" '{w.name}' 'OPEN' 'ORAT' {m.PROD_ORAT:.1f} 2* {m.PROD_LRAT_MAX:.1f} 1* "
+                            f"{m.PROD_BHP_MIN:.1f} /")
+        else:
+            status = "SHUT" if case.inj_start is not None else "OPEN"
+            wconinje.append(f" '{w.name}' 'WATER' '{status}' 'RATE' {m.INJ_WRAT:.1f} 1* "
+                            f"{m.INJ_BHP_MAX:.1f} /")
+
+    sched = ["WELSPECS", *welspecs, "/", "", "COMPDAT", *compdat, "/", "",
+             "WCONPROD", *wconprod, "/", ""]
+    if wconinje:
+        sched += ["WCONINJE", *wconinje, "/", ""]
+    sched += ["-- Economic limits: shut well if oil rate < limit or water cut > limit",
+              "WECON",
+              f" 'P*' {m.ECON_MIN_ORAT:.1f} 1* {m.ECON_MAX_WCT:.2f} 1* 1* 'WELL' 'NO' /",
+              "/", ""]
+    pending = []
+    for rd in m.report_dates():
+        pending.append(f" {rd.day} '{MONTHS[rd.month - 1]}' {rd.year} /")
+        if case.inj_start is not None and rd == case.inj_start:
+            # advance to the injection start date, then open the injector(s)
+            sched += ["DATES", *pending, "/", ""]
+            pending = []
+            sched += ["-- Start water injection (pressure maintenance)", "WCONINJE"]
+            sched += [f" '{w.name}' 'WATER' 'OPEN' 'RATE' {m.INJ_WRAT:.1f} 1* {m.INJ_BHP_MAX:.1f} /"
+                      for w in case.wells if w.kind == "INJ"]
+            sched += ["/", ""]
+    sched += ["DATES", *pending, "/", "", "END"]
+
+    deck = f"""\
+-- ==========================================================================
+--  OPM Flow deck (ECLIPSE format) - generated by src/build_decks.py
+--  Case : {case.name}  -  {case.title}
+--  Physically equivalent to cmg/{case.name}.dat (CMG IMEX).
+-- ==========================================================================
+RUNSPEC
+TITLE
+ {case.name}
+DIMENS
+ {m.NX} {m.NY} {m.NZ} /
+OIL
+WATER
+GAS
+DISGAS
+FIELD
+START
+ {d.day} '{MONTHS[d.month - 1]}' {d.year} /
+WELLDIMS
+ {nwells} {m.NZ} 1 {nwells} /
+TABDIMS
+ 1 1 40 40 /
+EQLDIMS
+ 1 /
+UNIFOUT
+UNIFIN
+
+GRID
+INIT
+DX
+ {m.NCELL}*{m.DX:.1f} /
+DY
+ {m.NCELL}*{m.DY:.1f} /
+DZ
+ {dz} /
+TOPS
+ {nxy}*{m.TOP_DEPTH:.1f} /
+INCLUDE
+ 'include/PORO.INC' /
+INCLUDE
+ 'include/PERMX.INC' /
+COPY
+ PERMX PERMY /
+ PERMX PERMZ /
+/
+MULTIPLY
+ PERMZ {m.KV_KH} /
+/
+
+PROPS
+INCLUDE
+ 'include/PVT.INC' /
+INCLUDE
+ 'include/SCAL.INC' /
+STONE2
+
+SOLUTION
+EQUIL
+-- datum  Pdatum  OWC    Pcow  GOC    Pcog  RsvdFlag
+ {m.DATUM_DEPTH:.1f} {m.P_INIT:.1f} {m.OWC_DEPTH:.1f} 0.0 {m.GOC_DEPTH:.1f} 0.0 1 /
+PBVD
+ 7000.0 {m.P_BUBBLE:.1f}
+ 9000.0 {m.P_BUBBLE:.1f} /
+RPTRST
+ 'BASIC=2' /
+
+SUMMARY
+{SUMMARY_KW}
+SCHEDULE
+RPTRST
+ 'BASIC=4' /
+{chr(10).join(sched)}
+"""
+    (OPM_DIR / f"{case.name}.DATA").write_text(deck)
+
+
+def main():
+    CMG_DIR.mkdir(exist_ok=True)
+    OPM_DIR.mkdir(exist_ok=True)
+    poro, permx = m.generate_properties()
+    write_cmg_includes(poro, permx)
+    write_opm_includes(poro, permx)
+    for case in m.CASES:
+        write_cmg_deck(case)
+        write_opm_deck(case)
+        print(f"wrote cmg/{case.name}.dat  and  opm/{case.name}.DATA")
+
+
+if __name__ == "__main__":
+    main()

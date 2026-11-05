@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8
+opm>=2026.4            # OPM I/O (đọc SMSPEC/UNRST/INIT) - Linux x86_64
+opm-simulators>=2026.4 # OPM Flow black-oil simulator (Python binding) - Linux x86_64
