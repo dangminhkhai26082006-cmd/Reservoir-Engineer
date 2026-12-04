@@ -144,19 +144,20 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
   position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;margin-top:-4vh;
 }
 .f-panel,.f-flap,.f-front{position:absolute}
-.f-panel{inset:0;border-radius:4px;background:#E9AFA2;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-  box-shadow:inset 0 0 0 1px rgba(122,18,18,.18)}
-.f-panel::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(122,18,18,.35);border-radius:3px}
-.f-flap{background:#F0BDB1;transition:background-color .15s}
-.f-flap::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--shade,0);pointer-events:none}
-.f-flap.flipped{background:linear-gradient(150deg,#B9271F,#8E1515);
-  background-image:repeating-linear-gradient(135deg,rgba(229,201,118,.16) 0 1px,transparent 1px 9px),linear-gradient(150deg,#B9271F,#8E1515)}
-.f-left {right:100%;top:3%;width:52%;height:94%;transform-origin:100% 50%;clip-path:polygon(0 12%,100% 0,100% 100%,0 88%)}
-.f-right{left:100%;top:3%;width:52%;height:94%;transform-origin:0 50%;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
-.f-bottom{top:100%;left:0;width:100%;height:60%;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,90% 100%,10% 100%)}
-.f-top{bottom:100%;left:0;width:100%;height:38%;transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:0}
-.f-top{clip-path:polygon(0 100%,100% 100%,100% 64%,58% 3%,50% 0,42% 3%,0 64%)}
-.f-seal{position:absolute;left:50%;top:38%;width:26%;aspect-ratio:1;border-radius:50%;
+.f-panel{inset:0;border-radius:5px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14'><circle cx='7' cy='7' r='1.1' fill='%23C59B27' fill-opacity='.45'/></svg>"),linear-gradient(135deg,#FBF0D8,#F3E0B6 60%,#E8CF98);
+  box-shadow:inset 0 0 0 1px rgba(197,155,39,.55)}
+.f-panel::after{content:"";position:absolute;inset:7px;border:1px dashed rgba(158,27,27,.35);border-radius:3px}
+.f-flap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.f-flap .fo{display:none}
+.f-flap.flipped .fi{display:none}
+.f-flap.flipped .fo{display:inline}
+.f-flap .fs{fill:#3A0A0A;opacity:var(--shade,0)}
+.f-left {right:100%;top:5%;width:36%;height:90%;transform-origin:100% 50%}
+.f-right{left:100%;top:5%;width:36%;height:90%;transform-origin:0 50%}
+.f-bottom{top:100%;left:0;width:100%;height:56%;transform-origin:50% 0}
+.f-top{bottom:100%;left:0;width:100%;height:42%;transform-origin:50% 100%}
+.f-seal{position:absolute;left:50%;top:40%;width:26%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#F8E3A2,#C59B27 60%,#8E6B14);display:grid;place-items:center;
   font-family:var(--f-brush);color:#7A1212;font-size:calc(var(--W) * .13);box-shadow:0 4px 10px rgba(0,0,0,.35);
   transform:translate(-50%,-50%) translateZ(6px) scale(0);transition:transform .7s var(--ease-breath)}
@@ -380,6 +381,10 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
 <!-- ===== SVG dùng chung (ẩn): gradient & biểu tượng ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <linearGradient id="gEnvSheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    <linearGradient id="gFoldRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C42A27"/><stop offset=".55" stop-color="#A51E1E"/><stop offset="1" stop-color="#7A1212"/></linearGradient>
+    <linearGradient id="gFoldIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF0D8"/><stop offset=".6" stop-color="#F3E0B6"/><stop offset="1" stop-color="#E8CF98"/></linearGradient>
+    <pattern id="pFoil" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.1" fill="#C59B27" opacity=".45"/><circle cx="0" cy="0" r=".8" fill="#C59B27" opacity=".3"/><circle cx="14" cy="14" r=".8" fill="#C59B27" opacity=".3"/></pattern>
     <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".5" stop-color="#E3B54A"/><stop offset="1" stop-color="#A87A14"/></linearGradient>
     <radialGradient id="gBronze" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#E9C373"/><stop offset=".55" stop-color="#C08E2E"/><stop offset="1" stop-color="#7E5717"/></radialGradient>
     <radialGradient id="gLacquer" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#3A2620"/><stop offset="1" stop-color="#140C0A"/></radialGradient>
@@ -560,39 +565,25 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
             <svg viewBox="0 0 800 440" aria-hidden="true">
               <circle class="gift-glow" id="giftGlow" cx="400" cy="250" r="150" fill="url(#gGiveGlow)"/>
               <defs><radialGradient id="gGiveGlow"><stop offset="0" stop-color="#F6D98A" stop-opacity=".8"/><stop offset="1" stop-color="#F6D98A" stop-opacity="0"/></radialGradient></defs>
-              <!-- người trao (tay áo đỏ) -->
-              <g id="giver">
-                <path d="M-80 190 C50 178 160 188 262 208 L272 290 C180 296 60 300 -80 306 Z" fill="#9E1B1B"/>
-                <g color="#E5C976" opacity=".55"><use href="#s-blossom" x="40" y="215" width="22" height="22"/><use href="#s-blossom" x="130" y="240" width="18" height="18"/><use href="#s-blossom" x="200" y="208" width="16" height="16"/></g>
-                <path d="M248 206 L274 210 L284 290 L258 292 Z" fill="#C59B27"/>
-                <path d="M276 258 C306 252 346 254 378 262 C396 267 400 280 386 286 C352 292 308 292 278 290 Z" fill="#E8B98F" stroke="#B97A52" stroke-width="1.3"/>
-                <path d="M300 270 H360 M300 280 H356" stroke="#B97A52" stroke-width="1" opacity=".6"/>
-              </g>
-              <!-- người nhận (tay áo xanh ngọc) -->
-              <g id="receiver">
-                <g transform="translate(800 0) scale(-1 1)">
-                  <path d="M-80 200 C50 188 160 198 262 218 L272 300 C180 306 60 310 -80 316 Z" fill="#2E5B6B"/>
-                  <g color="#E5C976" opacity=".5"><use href="#s-cloud" x="40" y="230" width="44" height="28"/><use href="#s-cloud" x="150" y="250" width="36" height="22"/></g>
-                  <path d="M248 216 L274 220 L284 300 L258 302 Z" fill="#E5C976"/>
-                  <path d="M276 268 C306 262 346 264 378 272 C396 277 400 290 386 296 C352 302 308 302 278 300 Z" fill="#F3CDA8" stroke="#C98E6A" stroke-width="1.3"/>
-                  <path d="M300 280 H360 M300 290 H356" stroke="#C98E6A" stroke-width="1" opacity=".6"/>
-                </g>
-              </g>
+              <!-- người trao (tay áo đỏ) & người nhận (tay áo xanh ngọc): bàn tay được vẽ bằng JS (hàm handSet) -->
+              <g id="giver"></g>
+              <g id="receiver"></g>
               <!-- phong bao trao tay -->
               <g id="giftEnv">
-                <g transform="rotate(-5 400 222)">
-                  <rect x="358" y="160" width="84" height="122" rx="6" fill="#B3221F"/>
-                  <path d="M358 166 Q358 160 364 160 H436 Q442 160 442 166 V188 L403 208 Q400 210 397 208 L358 188Z" fill="#8E1515"/>
-                  <rect x="362" y="164" width="76" height="114" rx="4" fill="none" stroke="#E5C976" stroke-width="1.2"/>
-                  <circle cx="400" cy="240" r="20" fill="none" stroke="#E5C976" stroke-width="1.4"/>
-                  <g color="#E5C976"><use href="#g-goat" x="386" y="229" width="28" height="22"/></g>
+                <g transform="rotate(-4 400 215)">
+                  <rect x="358" y="153" width="84" height="124" rx="6" fill="#B3221F"/>
+                  <rect x="358" y="153" width="84" height="124" rx="6" fill="url(#gEnvSheen)"/>
+                  <rect x="363" y="158" width="74" height="114" rx="4" fill="none" stroke="#E5C976" stroke-width="1.2"/>
+                  <text x="400" y="178" text-anchor="middle" fill="#E5C976" font-family="Be Vietnam Pro" font-size="5.5" letter-spacing="2">XUÂN ĐINH MÙI</text>
+                  <circle cx="400" cy="216" r="22" fill="none" stroke="#E5C976" stroke-width="1.2"/>
+                  <circle cx="400" cy="216" r="17" fill="none" stroke="#E5C976" stroke-width=".6" stroke-dasharray="2 2"/>
+                  <g color="#E5C976"><use href="#g-goat" x="386" y="205" width="28" height="22"/></g>
+                  <text x="400" y="262" text-anchor="middle" fill="#E5C976" font-family="Water Brush" font-size="16">An Hòa</text>
                 </g>
               </g>
-              <!-- ngón cái của hai bàn tay đặt lên phong bao -->
-              <g id="giverThumb"><path d="M318 214 C328 196 352 192 366 202 C368 212 352 222 336 228 Z" fill="#E8B98F" stroke="#B97A52" stroke-width="1.3"/>
-                <path d="M282 230 C302 222 330 222 352 230 C362 234 362 246 350 248 L292 250 Z" fill="#E8B98F" stroke="#B97A52" stroke-width="1.3"/></g>
-              <g id="receiverThumb"><g transform="translate(800 0) scale(-1 1)">
-                <path d="M318 224 C328 206 352 202 366 212 C368 222 352 232 336 238 Z" fill="#F3CDA8" stroke="#C98E6A" stroke-width="1.3"/></g></g>
+              <!-- ngón cái của hai người đặt lên mặt phong bao -->
+              <g id="giverThumb"></g>
+              <g id="receiverThumb"></g>
             </svg>
             <!-- những ý nghĩa gửi trong phong bao -->
             <div class="meaning" style="left:14%;top:6%"><b>Bình An</b><small>cả nhà êm ấm</small></div>
@@ -1002,6 +993,59 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
     g.innerHTML = h;
   });
 
+
+  /* ---- vẽ 4 cánh bao lì xì (mặt trong kem nhũ · mặt ngoài đỏ viền vàng) ---- */
+  const FLAP_SHAPES = {
+    left:   ['0 0 100 300', 'M100 0 L100 300 L30 282 Q8 276 8 254 L8 46 Q8 24 30 18 Z'],
+    right:  ['0 0 100 300', 'M0 0 L0 300 L70 282 Q92 276 92 254 L92 46 Q92 24 70 18 Z'],
+    bottom: ['0 0 200 160', 'M0 0 H200 L190 104 Q186 146 146 150 L54 150 Q14 146 10 104 Z'],
+    top:    ['0 0 200 116', 'M0 116 H200 V88 Q200 72 186 62 L114 10 Q100 0 86 10 L14 62 Q0 72 0 88 Z']
+  };
+  $$('.f-flap').forEach(f => {
+    const [vb, d] = FLAP_SHAPES[f.dataset.flap];
+    f.innerHTML = `<svg viewBox="${vb}" preserveAspectRatio="none">
+      <g class="fi"><path d="${d}" fill="url(#gFoldIn)"/><path d="${d}" fill="url(#pFoil)"/>
+        <path d="${d}" fill="none" stroke="#C59B27" stroke-width="1" stroke-opacity=".7" vector-effect="non-scaling-stroke"/></g>
+      <g class="fo"><path d="${d}" fill="url(#gFoldRed)"/>
+        <path d="${d}" fill="none" stroke="#E5C976" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
+      <path class="fs" d="${d}"/></svg>`;
+  });
+
+  /* ---- vẽ đôi bàn tay: tay nắm mép phong bao + tay đỡ phía dưới ---- */
+  function handSet(c) {
+    const cap = (x, y, w, h, r) => `<rect x="${x}" y="${y - h / 2}" width="${w}" height="${h}" rx="${h / 2}" transform="rotate(${r} ${x} ${y})" fill="${c.skin}" stroke="${c.line}" stroke-width="1.3"/>`;
+    const at = (x, y, r, inner) => `<g transform="translate(${x} ${y}) rotate(${r})">${inner}</g>`;
+    // tay đỡ: lòng bàn tay ngửa, các ngón duỗi về phía trước
+    const support = [[15, 38], [7, 46], [-2, 51], [-11, 46]].map(([y, w]) => cap(38, y, w, 10, 2)).join('')
+      + `<path d="M-2 -17 C16 -23 38 -23 50 -17 C55 -6 55 10 50 21 C34 25 14 25 -2 21 Z" fill="${c.skin}" stroke="${c.line}" stroke-width="1.3"/>`
+      + `<path d="M12 4 C22 8 34 8 44 3" fill="none" stroke="${c.line}" stroke-width="1" opacity=".55"/>`
+      + cap(24, -16, 30, 12, -58);
+    // tay nắm: mu bàn tay, các ngón vòng ra sau phong bao
+    const gripBack = [[12, 36], [3, 44], [-6, 46], [-15, 42]].map(([y, w]) => cap(44, y, w, 10, 4)).join('')
+      + `<path d="M-2 -21 C16 -27 40 -27 54 -19 C59 -6 59 10 54 21 C36 26 14 26 -2 21 Z" fill="${c.skin}" stroke="${c.line}" stroke-width="1.3"/>`
+      + `<path d="M50 -17 q6 4 0 8 M52 -7 q6 4 0 8 M52 3 q6 4 0 8" fill="none" stroke="${c.line}" stroke-width="1" opacity=".55"/>`;
+    // ngón cái đặt lên mặt phong bao (có móng)
+    const thumb = cap(36, -12, 52, 17, -16)
+      + `<ellipse cx="78" cy="-24" rx="7" ry="5" transform="rotate(-16 78 -24)" fill="${c.nail}" stroke="${c.line}" stroke-width=".8"/>`
+      + `<path d="M58 -14 q4 -5 2 -10" fill="none" stroke="${c.line}" stroke-width="1" opacity=".5"/>`;
+    const dy = c.dy || 0;
+    const sleeve = `<path d="M-90 ${164 + dy} C40 154 170 164 262 ${174 + dy} L272 ${308 + dy} C170 314 50 318 -90 ${322 + dy} Z" fill="${c.sleeve}"/>
+      <path d="M-90 ${242 + dy} C60 238 180 ${240 + dy} 266 ${240 + dy}" fill="none" stroke="${c.fold}" stroke-width="2" opacity=".7"/>
+      ${c.motif}
+      <path d="M250 ${174 + dy} L276 ${176 + dy} L278 ${230 + dy} L252 ${232 + dy} Z M252 ${252 + dy} L278 ${254 + dy} L281 ${310 + dy} L255 ${312 + dy} Z" fill="${c.cuff}"/>`;
+    return {
+      back: sleeve + at(274, 276 + dy, -6, support) + at(274, 200 + dy, -3, gripBack),
+      front: at(274, 200 + dy, -3, thumb)
+    };
+  }
+  const G = handSet({ skin:'#E9B48C', line:'#A86B45', nail:'#F7D9C4', sleeve:'#9E1B1B', fold:'#6E0F0F', cuff:'#C59B27',
+    motif:'<g color="#E5C976" opacity=".55"><use href="#s-blossom" x="30" y="196" width="22" height="22"/><use href="#s-blossom" x="120" y="262" width="18" height="18"/><use href="#s-blossom" x="196" y="200" width="16" height="16"/><use href="#s-blossom" x="60" y="276" width="14" height="14"/></g>' });
+  const R = handSet({ skin:'#F4CFA9', line:'#B97E59', nail:'#FBE6D6', sleeve:'#2E5B6B', fold:'#1E3E4A', cuff:'#E5C976', dy:6,
+    motif:'<g color="#E5C976" opacity=".5"><use href="#s-cloud" x="30" y="200" width="44" height="28"/><use href="#s-cloud" x="150" y="268" width="38" height="24"/></g>' });
+  const mirror = s => `<g transform="translate(800 0) scale(-1 1)">${s}</g>`;
+  $('#giver').innerHTML = G.back;  $('#giverThumb').innerHTML = G.front;
+  $('#receiver').innerHTML = mirror(R.back); $('#receiverThumb').innerHTML = mirror(R.front);
+
   /* ===================================================
      1. LOGO – lấy từ #shopLogo gán cho mọi [data-shop-logo]
      =================================================== */
@@ -1102,7 +1146,7 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
   const setFlap = (el, axis, deg, z) => {
     el.style.transform = `translateZ(${z}px) rotate${axis}(${deg}deg)`;
     el.classList.toggle('flipped', Math.abs(deg) > 90);
-    el.style.setProperty('--shade', (Math.sin(Math.abs(deg) * Math.PI / 180) * .28).toFixed(3));
+    el.style.setProperty('--shade', (Math.sin(Math.abs(deg) * Math.PI / 180) * .22).toFixed(3));
   };
 
   function render(p) {
@@ -1133,8 +1177,8 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
     seal.classList.toggle('show', f > .97);
     const flip = smooth(range(p, .5, .58));                         // lật ra mặt trước
     const scale = .92 + flip * .22 + (1 - vis) * .06;
-    const tiltX = 16 * (1 - flip) + 4 * flip;
-    const rz = -8 * (1 - f) + 3 * flip;
+    const tiltX = 12 * (1 - flip) + 4 * flip;
+    const rz = -4 * (1 - f) + 3 * flip;
     const lift = (1 - fb) * 8;                                      // căn giữa khi còn mở
     foldGroup.style.transform = `translateY(${lift}%) rotateX(${tiltX}deg) rotateY(${180 * flip}deg) rotateZ(${rz}deg) scale(${scale})`;
     foldGlow.style.opacity = (flip * .9).toFixed(3);
