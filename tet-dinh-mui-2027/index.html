@@ -153,15 +153,52 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
 .f-flap.flipped .fi{display:none}
 .f-flap.flipped .fo{display:inline}
 .f-flap .fs{fill:#3A0A0A;opacity:var(--shade,0)}
-.f-left {right:100%;top:5%;width:36%;height:90%;transform-origin:100% 50%}
-.f-right{left:100%;top:5%;width:36%;height:90%;transform-origin:0 50%}
-.f-bottom{top:100%;left:0;width:100%;height:56%;transform-origin:50% 0}
-.f-top{bottom:100%;left:0;width:100%;height:42%;transform-origin:50% 100%}
-.f-seal{position:absolute;left:50%;top:40%;width:26%;aspect-ratio:1;border-radius:50%;
+.f-left {right:calc(100% - .5px);top:1.5%;width:53%;height:97%;transform-origin:100% 50%}
+.f-right{left:calc(100% - .5px);top:1.5%;width:53%;height:97%;transform-origin:0 50%}
+.f-bottom{top:calc(100% - .5px);left:0;width:100%;height:63%;transform-origin:50% 0}
+.f-top{bottom:calc(100% - .5px);left:0;width:100%;height:43%;transform-origin:50% 100%}
+.f-flap .fh{opacity:var(--hl,0)}
+/* hiệu ứng: dấu niêm phong, vòng sóng, vệt sáng, tia sáng, lấp lánh */
+.f-seal.show{animation:sealPress .9s cubic-bezier(.2,1.5,.35,1) forwards}
+@keyframes sealPress{0%{transform:translate(-50%,-50%) translateZ(30px) scale(2.4) rotate(-40deg);opacity:0}
+  55%{transform:translate(-50%,-50%) translateZ(6px) scale(.86) rotate(4deg);opacity:1}
+  100%{transform:translate(-50%,-50%) translateZ(6px) scale(1) rotate(0);opacity:1}}
+.seal-ring{position:absolute;left:50%;top:43%;width:26%;aspect-ratio:1;border-radius:50%;border:2px solid #F3D27A;
+  transform:translate(-50%,-50%) translateZ(7px) scale(.5);opacity:0;pointer-events:none;box-shadow:0 0 18px rgba(243,210,122,.8)}
+.seal-ring.go{animation:ringOut 1.1s cubic-bezier(.2,.7,.3,1) forwards}
+.seal-ring.r2.go{animation-delay:.18s}
+@keyframes ringOut{0%{opacity:.95;transform:translate(-50%,-50%) translateZ(7px) scale(.6)}100%{opacity:0;transform:translate(-50%,-50%) translateZ(7px) scale(4.2)}}
+.f-shine,.ff-shine{position:absolute;inset:0;border-radius:5px;overflow:hidden;pointer-events:none}
+.f-shine{transform:translateZ(9px);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.f-shine::before,.ff-shine::before{content:"";position:absolute;top:-30%;bottom:-30%;width:45%;left:0;
+  background:linear-gradient(100deg,transparent,rgba(255,246,214,.75) 45%,rgba(255,255,255,.95) 50%,rgba(255,246,214,.75) 55%,transparent);
+  transform:translateX(-160%) skewX(-18deg);mix-blend-mode:screen}
+.f-shine.go::before{animation:sweep 1.2s cubic-bezier(.45,0,.2,1) forwards}
+.fold-stage.is-front .ff-shine::before{animation:sweep 1.4s cubic-bezier(.45,0,.2,1) .3s, sweep 1.6s cubic-bezier(.45,0,.2,1) 4s infinite}
+@keyframes sweep{from{transform:translateX(-160%) skewX(-18deg)}to{transform:translateX(330%) skewX(-18deg)}}
+.ff-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
+  background:linear-gradient(115deg,rgba(255,220,150,0) 20%,rgba(255,240,190,.7) 40%,rgba(190,240,255,.35) 50%,rgba(255,200,230,.35) 58%,rgba(255,220,150,0) 75%);
+  background-size:250% 250%;background-position:var(--foil,50%) 50%}
+.fold-float{transform-style:preserve-3d;display:grid;place-items:center}
+.fold-float.thud{animation:thud .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thud{0%{transform:scale(1)}35%{transform:scale(.965) translateY(4px)}100%{transform:scale(1)}}
+.fold-stage.is-front .fold-float{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-12px)}}
+.fold-rays{position:absolute;left:50%;top:48%;width:min(820px,140%);aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(229,190,90,.32) 0 3deg,transparent 3deg 14deg);
+  -webkit-mask:radial-gradient(circle closest-side,#000 8%,rgba(0,0,0,.45) 40%,transparent 72%);
+          mask:radial-gradient(circle closest-side,#000 8%,rgba(0,0,0,.45) 40%,transparent 72%)}
+.fold-rays i{position:absolute;inset:0;background:inherit;animation:spin 60s linear infinite}
+.twinkle{position:absolute;width:16px;height:16px;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 18%,#F3D27A 30%,transparent 62%);
+  clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%)}
+.fold-stage.is-front .twinkle{animation:twinkle 2.6s ease-in-out infinite;animation-delay:var(--td,0s)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+.gold-dust{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#FFE7A6;box-shadow:0 0 8px 2px rgba(255,210,110,.85);pointer-events:none;z-index:5}
+.f-seal{position:absolute;left:50%;top:43%;width:26%;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#F8E3A2,#C59B27 60%,#8E6B14);display:grid;place-items:center;
   font-family:var(--f-brush);color:#7A1212;font-size:calc(var(--W) * .13);box-shadow:0 4px 10px rgba(0,0,0,.35);
-  transform:translate(-50%,-50%) translateZ(6px) scale(0);transition:transform .7s var(--ease-breath)}
-.f-seal.show{transform:translate(-50%,-50%) translateZ(6px) scale(1)}
+  transform:translate(-50%,-50%) translateZ(6px) scale(0);opacity:0}
 .f-front{inset:0;border-radius:5px;overflow:hidden;transform:rotateY(180deg) translateZ(1px);
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:radial-gradient(120% 80% at 30% 15%,#C42A27,#9E1B1B 48%,#7A1212);
@@ -385,6 +422,7 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
     <linearGradient id="gFoldRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C42A27"/><stop offset=".55" stop-color="#A51E1E"/><stop offset="1" stop-color="#7A1212"/></linearGradient>
     <linearGradient id="gFoldIn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF0D8"/><stop offset=".6" stop-color="#F3E0B6"/><stop offset="1" stop-color="#E8CF98"/></linearGradient>
     <pattern id="pFoil" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.1" fill="#C59B27" opacity=".45"/><circle cx="0" cy="0" r=".8" fill="#C59B27" opacity=".3"/><circle cx="14" cy="14" r=".8" fill="#C59B27" opacity=".3"/></pattern>
+    <linearGradient id="gFlapHL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D8" stop-opacity="0"/><stop offset=".45" stop-color="#FFF6D8" stop-opacity=".55"/><stop offset=".6" stop-color="#FFF6D8" stop-opacity="0"/></linearGradient>
     <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".5" stop-color="#E3B54A"/><stop offset="1" stop-color="#A87A14"/></linearGradient>
     <radialGradient id="gBronze" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#E9C373"/><stop offset=".55" stop-color="#C08E2E"/><stop offset="1" stop-color="#7E5717"/></radialGradient>
     <radialGradient id="gLacquer" cx=".3" cy=".2" r="1"><stop offset="0" stop-color="#3A2620"/><stop offset="1" stop-color="#140C0A"/></radialGradient>
@@ -530,6 +568,8 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
 
     <!-- lớp bao lì xì 3D dùng chung cho cảnh 2 & 3 -->
     <div class="fold-stage" id="foldStage" aria-hidden="true">
+      <div class="fold-rays" id="foldRays"><i></i></div>
+      <div class="fold-float" id="foldFloat">
       <div class="fold-group" id="foldGroup">
         <div class="fold-glow" id="foldGlow"></div>
         <div class="f-panel"></div>
@@ -537,14 +577,22 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
         <div class="f-flap f-right" data-flap="right"></div>
         <div class="f-flap f-bottom" data-flap="bottom"></div>
         <div class="f-flap f-top"   data-flap="top"></div>
+        <div class="f-shine" id="fShine"></div>
+        <div class="seal-ring"></div><div class="seal-ring r2"></div>
         <div class="f-seal" id="fSeal">Lộc</div>
         <div class="f-front">
           <div class="ff-top">Xuân Đinh Mùi</div>
           <div class="ff-drum"><div data-drum="gold"></div><span class="ff-logo"><img data-shop-logo alt=""></span></div>
           <div class="ff-name">An Hòa</div>
+          <div class="ff-foil" id="ffFoil"></div>
+          <div class="ff-shine"></div>
         </div>
       </div>
-      <div class="fold-shadow"></div>
+      </div>
+      <div class="fold-shadow" id="foldShadow"></div>
+      <i class="twinkle" style="left:30%;top:22%;--td:.2s"></i><i class="twinkle" style="left:70%;top:18%;--td:1.1s"></i>
+      <i class="twinkle" style="left:76%;top:62%;--td:.6s;width:12px;height:12px"></i><i class="twinkle" style="left:24%;top:70%;--td:1.6s"></i>
+      <i class="twinkle" style="left:62%;top:84%;--td:2s;width:10px;height:10px"></i><i class="twinkle" style="left:38%;top:10%;--td:1.4s;width:11px;height:11px"></i>
     </div>
 
     <!-- ─────────── CẢNH 4: TRAO LỘC ─────────── -->
@@ -996,9 +1044,9 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
 
   /* ---- vẽ 4 cánh bao lì xì (mặt trong kem nhũ · mặt ngoài đỏ viền vàng) ---- */
   const FLAP_SHAPES = {
-    left:   ['0 0 100 300', 'M100 0 L100 300 L30 282 Q8 276 8 254 L8 46 Q8 24 30 18 Z'],
-    right:  ['0 0 100 300', 'M0 0 L0 300 L70 282 Q92 276 92 254 L92 46 Q92 24 70 18 Z'],
-    bottom: ['0 0 200 160', 'M0 0 H200 L190 104 Q186 146 146 150 L54 150 Q14 146 10 104 Z'],
+    left:   ['0 0 100 300', 'M100 0 L100 300 L20 291 Q3 288 3 270 L3 30 Q3 12 20 9 Z'],
+    right:  ['0 0 100 300', 'M0 0 L0 300 L80 291 Q97 288 97 270 L97 30 Q97 12 80 9 Z'],
+    bottom: ['0 0 200 160', 'M0 0 H200 L197 92 Q193 152 150 157 L50 157 Q7 152 3 92 Z'],
     top:    ['0 0 200 116', 'M0 116 H200 V88 Q200 72 186 62 L114 10 Q100 0 86 10 L14 62 Q0 72 0 88 Z']
   };
   $$('.f-flap').forEach(f => {
@@ -1008,7 +1056,7 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
         <path d="${d}" fill="none" stroke="#C59B27" stroke-width="1" stroke-opacity=".7" vector-effect="non-scaling-stroke"/></g>
       <g class="fo"><path d="${d}" fill="url(#gFoldRed)"/>
         <path d="${d}" fill="none" stroke="#E5C976" stroke-width="1.6" vector-effect="non-scaling-stroke"/></g>
-      <path class="fs" d="${d}"/></svg>`;
+      <path class="fs" d="${d}"/><path class="fh" d="${d}" fill="url(#gFlapHL)"/></svg>`;
   });
 
   /* ---- vẽ đôi bàn tay: tay nắm mép phong bao + tay đỡ phía dưới ---- */
@@ -1144,10 +1192,36 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
   }
 
   const setFlap = (el, axis, deg, z) => {
+    const a = Math.abs(deg), s = Math.sin(a * Math.PI / 180);
     el.style.transform = `translateZ(${z}px) rotate${axis}(${deg}deg)`;
-    el.classList.toggle('flipped', Math.abs(deg) > 90);
-    el.style.setProperty('--shade', (Math.sin(Math.abs(deg) * Math.PI / 180) * .22).toFixed(3));
+    el.classList.toggle('flipped', a > 90);
+    el.style.setProperty('--shade', (s * .22).toFixed(3));
+    el.style.setProperty('--hl', (a > 90 ? s * 1.1 : s * .35).toFixed(3));     // ánh sáng lướt trên giấy
   };
+  // gấp "dứt khoát": tăng tốc rồi nảy nhẹ khi áp xuống (không xuyên qua thân bao)
+  const foldAngle = t => t <= 0 ? 0 : t < .8 ? 180 * (1 - Math.cos(Math.PI / 2 * (t / .8))) : 180 - 12 * Math.sin(Math.PI * (t - .8) / .2) * (1 - (t - .8) / .2 * .6);
+  const foldFloat = $('#foldFloat'), fShine = $('#fShine'), sealRings = $$('.seal-ring'), foldRays = $('#foldRays');
+  const ffFoil = $('#ffFoil'), foldShadow = $('#foldShadow');
+  const fx = { landed: [false, false, false], sealed: false, front: false };
+  let mx = 0, my = 0;
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  function thud() { if (!reduceMotion) replay(foldFloat, 'thud'); }
+  function dustBurst(count, spread) {
+    if (reduceMotion) return;
+    const sr = foldStage.getBoundingClientRect(), r = seal.getBoundingClientRect();
+    const cx = r.left - sr.left + r.width / 2, cy = r.top - sr.top + r.height / 2;
+    for (let k = 0; k < count; k++) {
+      const d = document.createElement('i'); d.className = 'gold-dust'; foldStage.appendChild(d);
+      const a = Math.random() * Math.PI * 2, dist = spread * (.4 + Math.random() * .8);
+      d.animate([{ transform:`translate(${cx}px,${cy}px) scale(1)`, opacity:1 },
+                 { transform:`translate(${cx + Math.cos(a) * dist}px,${cy + Math.sin(a) * dist - 30}px) scale(${.3 + Math.random()})`, opacity:0 }],
+        { duration: 900 + Math.random() * 900, easing:'cubic-bezier(.15,.7,.3,1)', fill:'forwards' }).finished.then(() => d.remove());
+    }
+  }
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+    if (fx.front && !raf) raf = requestAnimationFrame(tick);
+  }, { passive: true });
 
   function render(p) {
     // --- độ hiện của từng cảnh (mờ dần + trượt nhẹ) ---
@@ -1169,18 +1243,38 @@ body.loaded .intro,body.loaded .intro-env{opacity:1;transform:none}
     const vis = smooth(Math.min(range(p, .215, .27), 1 - range(p, .735, .77)));
     foldStage.style.opacity = vis.toFixed(3);
     const f = range(p, .27, .47);                                   // tiến trình gấp
-    const fs = smooth(range(f, 0, .34)), fb = smooth(range(f, .36, .66)), ft = smooth(range(f, .7, .98));
-    setFlap(flaps.left, 'Y', 180 * fs, 1);
-    setFlap(flaps.right, 'Y', -180 * fs, 2);
-    setFlap(flaps.bottom, 'X', 180 * fb, 3);
-    setFlap(flaps.top, 'X', -180 * ft, 4);
-    seal.classList.toggle('show', f > .97);
+    const fs = range(f, 0, .32), fb = range(f, .36, .64), ft = range(f, .68, .94);
+    setFlap(flaps.left, 'Y', foldAngle(range(fs, 0, .92)), 1);
+    setFlap(flaps.right, 'Y', -foldAngle(range(fs, .08, 1)), 2);
+    setFlap(flaps.bottom, 'X', foldAngle(fb), 3);
+    setFlap(flaps.top, 'X', -foldAngle(ft), 4);
+    [fs, fb, ft].forEach((s, i) => {                       // tiếng "áp" nhẹ khi mỗi cánh chạm thân bao
+      const now = s >= .8;
+      if (now && !fx.landed[i] && target >= cur) thud();
+      fx.landed[i] = now;
+    });
+    const sealed = f > .97;                                  // niêm phong: dấu ấn + sóng vàng + bụi nhũ + vệt sáng
+    if (sealed && !fx.sealed) {
+      seal.classList.add('show');
+      sealRings.forEach(r => replay(r, 'go'));
+      replay(fShine, 'go');
+      setTimeout(() => dustBurst(26, 120), 380);
+    } else if (!sealed && fx.sealed) { seal.classList.remove('show'); sealRings.forEach(r => r.classList.remove('go')); fShine.classList.remove('go'); }
+    fx.sealed = sealed;
     const flip = smooth(range(p, .5, .58));                         // lật ra mặt trước
+    const front = flip > .9;
+    if (front && !fx.front) setTimeout(() => dustBurst(34, 170), 150);
+    fx.front = front;
+    foldStage.classList.toggle('is-front', front && p < .74);
+    foldRays.style.opacity = (flip * .9).toFixed(3);
+    ffFoil.style.setProperty('--foil', (20 + mx * 40 + flip * 30).toFixed(1) + '%');
     const scale = .92 + flip * .22 + (1 - vis) * .06;
     const tiltX = 12 * (1 - flip) + 4 * flip;
     const rz = -4 * (1 - f) + 3 * flip;
     const lift = (1 - fb) * 8;                                      // căn giữa khi còn mở
-    foldGroup.style.transform = `translateY(${lift}%) rotateX(${tiltX}deg) rotateY(${180 * flip}deg) rotateZ(${rz}deg) scale(${scale})`;
+    const px = flip * my * -9, py = flip * mx * 12;                // nghiêng theo chuột ở cảnh 3
+    foldGroup.style.transform = `translateY(${lift}%) rotateX(${tiltX + px}deg) rotateY(${180 * flip + py}deg) rotateZ(${rz}deg) scale(${scale})`;
+    foldShadow.style.transform = `translateX(-50%) scale(${(1 + flip * .25).toFixed(3)})`;
     foldGlow.style.opacity = (flip * .9).toFixed(3);
     steps.forEach((li, i) => {
       const s = [fs, fb, ft][i];
